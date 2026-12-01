@@ -40,10 +40,14 @@ export const TRANSLATIONS = {
     "work.molly.cta": "View Case Study",
     "work.caseStudy.cta": "View Case Study",
     "work.caseStudy.ctaContact": "Want an ad film like this?",
-    "work.aiFilms.badge": "[X] films",
-    "work.aiFilms.title": "AI Ad Films & Reels",
+    "work.aiFilms.badge": "9 Ad Films",
+    "work.aiFilms.title": "AI Films & Ads",
     "work.aiFilms.description":
-      "Brand films and campaign reels made end to end with AI, from script to final cut.",
+      "9 ad films and campaigns made with AI, from script to final cut.",
+    "work.editedFilms.badge": "Edited Work",
+    "work.editedFilms.title": "Edited Films & Motion",
+    "work.editedFilms.description":
+      "Brand films, reels, trailers and motion work, shot and edited by hand.",
 
     // ── Design Expertise ─────────────────────────────────────────────────────
     "expertise.heading": "Design Expertise",
@@ -302,10 +306,14 @@ export const TRANSLATIONS = {
     "work.molly.cta": "केस स्टडी देखें",
     "work.caseStudy.cta": "केस स्टडी देखें",
     "work.caseStudy.ctaContact": "Want an ad film like this?",
-    "work.aiFilms.badge": "[X] films",
-    "work.aiFilms.title": "AI Ad Films & Reels",
+    "work.aiFilms.badge": "9 ऐड फ़िल्म्स",
+    "work.aiFilms.title": "AI Films & Ads",
     "work.aiFilms.description":
-      "स्क्रिप्ट से फ़ाइनल कट तक AI के साथ एंड-टू-एंड बनाई गई ब्रांड फ़िल्म्स और कैंपेन रील्स।",
+      "स्क्रिप्ट से फ़ाइनल कट तक AI से बनी 9 ऐड फ़िल्म्स और कैंपेन।",
+    "work.editedFilms.badge": "एडिटेड वर्क",
+    "work.editedFilms.title": "Edited Films & Motion",
+    "work.editedFilms.description":
+      "हाथ से शूट और एडिट की गई ब्रांड फ़िल्म्स, रील्स, ट्रेलर्स और मोशन वर्क।",
 
     // ── Design Expertise ─────────────────────────────────────────────────────
     "expertise.heading": "डिज़ाइन एक्सपर्टीज़",

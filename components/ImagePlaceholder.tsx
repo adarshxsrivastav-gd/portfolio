@@ -33,6 +33,7 @@ export function ImagePlaceholder({
           alt={alt}
           fill
           priority={priority}
+          unoptimized={src.startsWith("http")}
           className={`object-cover transition-opacity duration-300 ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
