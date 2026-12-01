@@ -16,7 +16,7 @@ export const TRANSLATIONS = {
     // ── About ───────────────────────────────────────────────────────────────
     "about.heading": "About Me",
     "about.body":
-      "I'm Adarsh, an AI Creative Lead from Lucknow. I write, design and produce complete ad films and campaigns for FMCG and local brands, pairing AI video tools with real design craft.",
+      "I'm Adarsh Srivastav, a creative lead from Lucknow. I write, direct and produce ad films, campaigns and brand content using AI, from the first idea to the final cut. I've built in-house AI content pipelines for an FMCG brand and delivered work for healthcare and consumer brands.",
 
     // ── Stats ───────────────────────────────────────────────────────────────
     "stats.projectsCompleted": "Projects Completed",
@@ -270,14 +270,15 @@ export const TRANSLATIONS = {
     "header.ariaChangeLanguage": "भाषा बदलें",
 
     // ── Hero / Overlay ──────────────────────────────────────────────────────
-    "hero.subtitle": "ग्राफिक डिज़ाइनर & वीडियो एडिटर",
-    "hero.subtitleRight": "AI-पावर्ड क्रिएटिव प्रोडक्शन",
+    "hero.subtitle": "AI क्रिएटिव लीड",
+    "hero.subtitleRight":
+      "स्क्रिप्ट से फ़ाइनल कट तक, AI के साथ बनी पूरी ऐड फ़िल्म्स, कैंपेन और ब्रांड कंटेंट।",
     "hero.cta": "चुना हुआ काम देखें",
 
     // ── About ───────────────────────────────────────────────────────────────
     "about.heading": "मेरे बारे में",
     "about.body":
-      "ग्राफिक डिज़ाइनर और वीडियो एडिटर हूँ — 2+ साल का अनुभव एजुकेशन, हेल्थकेयर और FMCG ब्रांड्स में। मेट्रो पिलर ग्राफिक्स और होर्डिंग्स से लेकर सोशल मीडिया कैंपेन, प्रोडक्ट क्रिएटिव्स और ब्रांड मैस्कॉट्स तक का काम किया है। मेरा ज़्यादातर काम भारत के लिए है — छोटे शहरों और हिंदी-भाषी ऑडियंस के लिए, जहाँ क्लैरिटी ट्रेंड से ज़्यादा ज़रूरी है, और एक ही एसेट को होर्डिंग पर भी खरा उतरना होता है और WhatsApp पर भी। ट्रेडिशनल डिज़ाइन क्राफ्ट के साथ मॉडर्न AI टूल्स का इस्तेमाल करता हूँ — Photoshop, Illustrator और Premiere के साथ-साथ Gemini, Veo और Firefly की मदद से कॉन्सेप्ट से फ़िनिश्ड एसेट तक तेज़ी से काम पूरा करता हूँ।",
+      "मैं आदर्श श्रीवास्तव हूँ — लखनऊ से एक क्रिएटिव लीड। मैं पहले आइडिया से लेकर फ़ाइनल कट तक AI की मदद से ऐड फ़िल्म्स, कैंपेन और ब्रांड कंटेंट लिखता, डायरेक्ट और प्रोड्यूस करता हूँ। मैंने एक FMCG ब्रांड के लिए इन-हाउस AI कंटेंट पाइपलाइन तैयार की है और हेल्थकेयर व कंज्यूमर ब्रांड्स के लिए काम किया है।",
 
     // ── Stats ───────────────────────────────────────────────────────────────
     "stats.projectsCompleted": "प्रोजेक्ट्स पूरे किए",

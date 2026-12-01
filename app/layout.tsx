@@ -25,7 +25,7 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 const siteUrl = "https://adarshsrivastav.in";
 const siteTitle = "Adarsh Srivastav | AI Creative Lead";
 const siteDescription =
-  "AI Creative Lead from Lucknow making full ad films, campaigns and brand content with AI for FMCG and local brands.";
+  "AI Creative Lead from Lucknow. I make ad films, campaigns and brand content with AI, from script to final cut.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
