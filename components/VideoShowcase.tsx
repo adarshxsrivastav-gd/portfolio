@@ -56,6 +56,7 @@ function VideoGridCard({
             fill
             unoptimized
             loading="lazy"
+            referrerPolicy="no-referrer"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onLoad={() => setThumbLoaded(true)}
             onError={() => setThumbError(true)}
@@ -76,8 +77,8 @@ function VideoGridCard({
           </div>
         )}
 
-        {/* Play indicator overlay */}
-        {!isPlaceholder && (
+        {/* Play indicator overlay — shown only over loaded thumbnails */}
+        {!isPlaceholder && !thumbError && thumbLoaded && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/25">
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/65 text-white shadow-sm backdrop-blur-xs transition-transform duration-300 group-hover:scale-110">
               <Play className="h-5 w-5 fill-white ml-0.5" />

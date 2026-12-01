@@ -73,7 +73,7 @@ export default function AiAdFilmsPage() {
   const { t } = useLanguage();
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#0B0B0C] px-6 sm:px-8 py-16 md:py-24 text-[#16150F] dark:text-[#F2F0ED]">
+    <main className="min-h-screen bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#0B0B0C] px-6 sm:px-8 pt-24 pb-16 md:py-24 text-[#16150F] dark:text-[#F2F0ED]">
       <div className="mx-auto max-w-5xl">
         {/* Navigation: Back to work */}
         <div className="mb-8 md:mb-12">

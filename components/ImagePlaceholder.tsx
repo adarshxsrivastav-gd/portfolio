@@ -34,6 +34,7 @@ export function ImagePlaceholder({
           fill
           priority={priority}
           unoptimized={src.startsWith("http")}
+          referrerPolicy={src.startsWith("http") ? "no-referrer" : undefined}
           className={`object-cover transition-opacity duration-300 ${
             isLoaded ? "opacity-100" : "opacity-0"
           }`}
