@@ -23,9 +23,9 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 });
 
 const siteUrl = "https://adarshsrivastav.in";
-const siteTitle = "Adarsh Srivastav | Graphic Designer & Video Editor";
+const siteTitle = "Adarsh Srivastav | AI Creative Lead";
 const siteDescription =
-  "Portfolio of Adarsh Srivastav — graphic designer and video editor building brand identity, social creatives and campaign films for Bharat, with AI-powered creative production.";
+  "AI Creative Lead from Lucknow making full ad films, campaigns and brand content with AI for FMCG and local brands.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

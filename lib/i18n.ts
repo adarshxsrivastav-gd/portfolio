@@ -8,14 +8,15 @@ export const TRANSLATIONS = {
     "header.ariaChangeLanguage": "Change language",
 
     // ── Hero / Overlay ──────────────────────────────────────────────────────
-    "hero.subtitle": "Graphic Designer & Video Editor",
-    "hero.subtitleRight": "AI-Powered Creative Production",
+    "hero.subtitle": "AI Creative Lead",
+    "hero.subtitleRight":
+      "Full ad films, campaigns and brand content, made with AI, from script to final cut.",
     "hero.cta": "Explore Selected Work",
 
     // ── About ───────────────────────────────────────────────────────────────
     "about.heading": "About Me",
     "about.body":
-      "Graphic designer and video editor with 2+ years across education, healthcare and FMCG brands — from metro pillar graphics and hoardings to social campaigns, product creatives and brand mascots. Most of my work is built for Bharat: non-metro, Hindi-first audiences where clarity matters more than trend, and the same asset has to hold up on a hoarding and on WhatsApp. I pair traditional design craft with AI production tools, using Photoshop, Illustrator and Premiere alongside Gemini, Veo and Firefly to move from concept to finished asset faster.",
+      "I'm Adarsh, an AI Creative Lead from Lucknow. I write, design and produce complete ad films and campaigns for FMCG and local brands, pairing AI video tools with real design craft.",
 
     // ── Stats ───────────────────────────────────────────────────────────────
     "stats.projectsCompleted": "Projects Completed",
@@ -37,6 +38,12 @@ export const TRANSLATIONS = {
     "work.molly.description":
       "A four-persona brand character system built in-house for Gyandhara",
     "work.molly.cta": "View Case Study",
+    "work.caseStudy.cta": "View Case Study",
+    "work.caseStudy.ctaContact": "Want an ad film like this?",
+    "work.aiFilms.badge": "[X] films",
+    "work.aiFilms.title": "AI Ad Films & Reels",
+    "work.aiFilms.description":
+      "Brand films and campaign reels made end to end with AI, from script to final cut.",
 
     // ── Design Expertise ─────────────────────────────────────────────────────
     "expertise.heading": "Design Expertise",
@@ -292,6 +299,12 @@ export const TRANSLATIONS = {
     "work.molly.description":
       "Gyandhara के लिए इन-हाउस बनाया गया 4-पर्सोना ब्रांड कैरेक्टर सिस्टम",
     "work.molly.cta": "केस स्टडी देखें",
+    "work.caseStudy.cta": "केस स्टडी देखें",
+    "work.caseStudy.ctaContact": "Want an ad film like this?",
+    "work.aiFilms.badge": "[X] films",
+    "work.aiFilms.title": "AI Ad Films & Reels",
+    "work.aiFilms.description":
+      "स्क्रिप्ट से फ़ाइनल कट तक AI के साथ एंड-टू-एंड बनाई गई ब्रांड फ़िल्म्स और कैंपेन रील्स।",
 
     // ── Design Expertise ─────────────────────────────────────────────────────
     "expertise.heading": "डिज़ाइन एक्सपर्टीज़",

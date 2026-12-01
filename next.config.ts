@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/work/monsoon-dhamaka-gyandhara",
+        destination: "/ai-ad-films",
+        permanent: true,
+      },
+      {
+        source: "/work/better-nutrition-atta-ad",
+        destination: "/ai-ad-films",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

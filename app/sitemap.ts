@@ -8,10 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/social-media-creatives",
     "/logo-design",
     "/youtube-thumbnails",
-    "/motion-graphics",
+    "/video-and-motions",
     "/product-creatives",
     "/website-banners",
     "/print-media-design",
+    "/work/molly-mascot",
+    "/ai-ad-films",
   ];
 
   return routes.map((route) => ({
