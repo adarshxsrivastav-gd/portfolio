@@ -149,20 +149,14 @@ export const TRANSLATIONS = {
     "edu.degree2.period": "2020 – 2023",
 
     // ── Testimonials ──────────────────────────────────────────────────────────
-    "testimonials.heading": "What People Say",
+    "testimonials.heading": "What clients say",
     "testimonials.subtitle": "Feedback from clients and collaborators.",
-    "testimonials.t1.quote":
-      "Adarsh has an exceptional eye for design. His social media creatives significantly boosted our brand engagement.",
-    "testimonials.t1.name": "Rahul Sharma",
-    "testimonials.t1.designation": "Marketing Manager, Centurion Defence Academy",
-    "testimonials.t2.quote":
-      "His creativity and attention to detail in logo design truly sets him apart from others.",
-    "testimonials.t2.name": "Priya Verma",
-    "testimonials.t2.designation": "Business Owner, Lucknow",
-    "testimonials.t3.quote":
-      "Professional, punctual, and highly skilled. Adarsh delivered outstanding thumbnails that grew our channel.",
-    "testimonials.t3.name": "Amit Tiwari",
-    "testimonials.t3.designation": "YouTube Content Creator",
+    "testimonials.t1.quote": "[Testimonial text]",
+    "testimonials.t1.name": "[Name]",
+    "testimonials.t1.designation": "[Role, Company]",
+    "testimonials.t2.quote": "[Testimonial text]",
+    "testimonials.t2.name": "[Name]",
+    "testimonials.t2.designation": "[Role, Company]",
 
     // ── Skills & Proficiencies ────────────────────────────────────────────────
     "skills.heading": "Skills & Proficiencies",
@@ -187,16 +181,8 @@ export const TRANSLATIONS = {
     "skills.cert1.ariaLabel":
       "View Claude 101 Certificate of Completion from Anthropic Academy",
     "skills.cert1.viewLabel": "View certificate",
-    // cert 2
-    "skills.cert2.title": "MR. UP-UK 2K19 — Winner",
-    "skills.cert2.issuer": "V.V.N Enterprises · Kanpur · 2019",
-    "skills.cert2.body": "Covered in Dainik Jagran.",
-    "skills.cert2.issuedBy": "Dainik Jagran, 2019",
-    "skills.cert2.ariaLabel":
-      "View Dainik Jagran 2019 newspaper coverage for MR. UP-UK 2K19 Winner Adarsh Srivastav",
     // lightbox fallbacks
     "skills.cert1.fallback": "Claude 101 — Certificate of Completion",
-    "skills.cert2.fallback": "MR. UP-UK 2K19 — Newspaper Clipping",
     "skills.closeModal": "Close modal",
 
     // ── AI Toolkit ────────────────────────────────────────────────────────────
@@ -206,11 +192,21 @@ export const TRANSLATIONS = {
     "ai.claude.desc": "Problem solving and creative feedback",
     "ai.antigravity.desc": "Building and managing my portfolio website",
     "ai.notebooklm.desc": "Organizing research and project notes",
-    "ai.perplexity.desc": "Quick fact checking and web research",
-    "ai.grok.desc": "Trend analysis and creative exploration",
     "ai.loveart.desc": "AI image generation for visual concepts",
     "ai.googleflow.desc": "Prompt-to-workflow automation & creative asset pipelines",
     "ai.pomelli.desc": "AI brand asset generation & visual identity management",
+
+    // ── Work With Me ──────────────────────────────────────────────────────────
+    "hire.heading": "Work with me",
+    "hire.package.title": "AI Ad Film / Reel Package",
+    "hire.package.included":
+      "Concept, script, AI visuals, voiceover, music and final edit, ready for Instagram, YouTube and ads.",
+    "hire.package.delivery":
+      "Depends on scope. Single films in as little as 2 days.",
+    "hire.package.price": "Price on request",
+    "hire.package.note":
+      "Pricing depends on the type of work, duration and number of videos.",
+    "hire.package.cta": "Get a quote",
 
     // ── Contact / Footer ──────────────────────────────────────────────────────
     "contact.cta.heading": "Ready to elevate your brand?",
@@ -222,7 +218,8 @@ export const TRANSLATIONS = {
     "contact.phone.title": "Connect with Me",
     "contact.location.title": "Location",
     "contact.location.value": "Lucknow, Uttar Pradesh, India",
-    "contact.footer.tagline": "Graphic Designer & Video Editor | AI-Powered Creative Production",
+    "contact.footer.tagline":
+      "AI Creative Lead | Full ad films, campaigns and brand content",
     "contact.footer.availability": "Open for Freelance & Full-Time opportunities",
     "contact.footer.quickLinks": "Quick Links",
     "contact.footer.connectWithMe": "Connect With Me",
@@ -415,21 +412,14 @@ export const TRANSLATIONS = {
     "edu.degree2.period": "2020 – 2023",
 
     // ── Testimonials ──────────────────────────────────────────────────────────
-    "testimonials.heading": "क्लाइंट्स और साथियों का कहना",
+    "testimonials.heading": "क्लाइंट्स का कहना",
     "testimonials.subtitle": "क्लाइंट्स और कलीग्स का फ़ीडबैक।",
-    "testimonials.t1.quote":
-      "Adarsh की डिज़ाइन सेंस बेहद शार्प है। उनके सोशल मीडिया क्रिएटिव्स ने हमारी ब्रांड एंगेजमेंट काफी बढ़ा दी।",
-    "testimonials.t1.name": "Rahul Sharma",
-    "testimonials.t1.designation":
-      "मार्केटिंग मैनेजर, Centurion Defence Academy",
-    "testimonials.t2.quote":
-      "लोगो डिज़ाइन में उनकी क्रिएटिविटी और बारीक डिटेल्स पर ध्यान उन्हें सबसे अलग बनाता है।",
-    "testimonials.t2.name": "Priya Verma",
-    "testimonials.t2.designation": "बिजनेस ओनर, लखनऊ",
-    "testimonials.t3.quote":
-      "प्रोफेशनल, समय के पाबंद और बेहद स्किल्ड। Adarsh ने ऐसे थंबनेल्स बनाकर दिए जिनसे हमारे चैनल की ग्रोथ में तेज़ी आई।",
-    "testimonials.t3.name": "Amit Tiwari",
-    "testimonials.t3.designation": "YouTube कंटेंट क्रिएटर",
+    "testimonials.t1.quote": "[Testimonial text]",
+    "testimonials.t1.name": "[Name]",
+    "testimonials.t1.designation": "[Role, Company]",
+    "testimonials.t2.quote": "[Testimonial text]",
+    "testimonials.t2.name": "[Name]",
+    "testimonials.t2.designation": "[Role, Company]",
 
     // ── Skills & Proficiencies ────────────────────────────────────────────────
     "skills.heading": "स्किल्स & टूल्स",
@@ -454,16 +444,8 @@ export const TRANSLATIONS = {
     "skills.cert1.ariaLabel":
       "Anthropic Academy का Claude 101 Certificate देखें",
     "skills.cert1.viewLabel": "सर्टिफिकेट देखें",
-    // cert 2
-    "skills.cert2.title": "MR. UP-UK 2K19 — विनर",
-    "skills.cert2.issuer": "V.V.N Enterprises · कानपुर · 2019",
-    "skills.cert2.body": "दैनिक जागरण में प्रकाशित न्यूज़ कवरेज।",
-    "skills.cert2.issuedBy": "दैनिक जागरण, 2019",
-    "skills.cert2.ariaLabel":
-      "MR. UP-UK 2K19 Winner Adarsh Srivastav का दैनिक जागरण 2019 newspaper coverage देखें",
     // lightbox fallbacks
     "skills.cert1.fallback": "Claude 101 — Certificate of Completion",
-    "skills.cert2.fallback": "MR. UP-UK 2K19 — Newspaper Clipping",
     "skills.closeModal": "बंद करें",
 
     // ── AI Toolkit ────────────────────────────────────────────────────────────
@@ -473,11 +455,21 @@ export const TRANSLATIONS = {
     "ai.claude.desc": "प्रॉब्लम सॉल्विंग और क्रिएटिव फ़ीडबैक के लिए",
     "ai.antigravity.desc": "मेरी पोर्टफोलियो वेबसाइट बनाने और मैनेज करने के लिए",
     "ai.notebooklm.desc": "रिसर्च और प्रोजेक्ट नोट्स ऑर्गेनाइज़ करने के लिए",
-    "ai.perplexity.desc": "क्विक फैक्ट चेक और वेब रिसर्च के लिए",
-    "ai.grok.desc": "ट्रेंड एनालिसिस और क्रिएटिव एक्सप्लोरेशन के लिए",
     "ai.loveart.desc": "विज़ुअल कॉन्सेप्ट्स के लिए AI इमेज जनरेशन",
     "ai.googleflow.desc": "प्रॉम्प्ट-टू-वर्कफ़्लो ऑटोमेशन और क्रिएटिव पाइपलाइन्स",
     "ai.pomelli.desc": "AI ब्रांड एसेट जनरेशन और विज़ुअल आइडेंटिटी मैनेजमेंट",
+
+    // ── Work With Me ──────────────────────────────────────────────────────────
+    "hire.heading": "मेरे साथ काम करें",
+    "hire.package.title": "AI Ad Film / Reel Package",
+    "hire.package.included":
+      "कॉन्सेप्ट, स्क्रिप्ट, AI विज़ुअल्स, वॉइसओवर, म्यूज़िक और फ़ाइनल एडिट — Instagram, YouTube और ऐड्स के लिए तैयार।",
+    "hire.package.delivery":
+      "काम के स्कोप पर निर्भर करता है। सिंगल फ़िल्म्स 2 दिन में भी तैयार हो सकती हैं।",
+    "hire.package.price": "Price on request",
+    "hire.package.note":
+      "कीमत काम के प्रकार, अवधि और वीडियोज़ की संख्या पर निर्भर करती है।",
+    "hire.package.cta": "कोटेशन लें",
 
     // ── Contact / Footer ──────────────────────────────────────────────────────
     "contact.cta.heading": "अपने ब्रांड को एक नई पहचान दें?",
@@ -490,7 +482,7 @@ export const TRANSLATIONS = {
     "contact.location.title": "लोकेशन",
     "contact.location.value": "लखनऊ, उत्तर प्रदेश, भारत",
     "contact.footer.tagline":
-      "ग्राफिक डिज़ाइनर & वीडियो एडिटर | AI-पावर्ड क्रिएटिव प्रोडक्शन",
+      "AI क्रिएटिव लीड | स्क्रिप्ट से फ़ाइनल कट तक ऐड फ़िल्म्स और ब्रांड कंटेंट",
     "contact.footer.availability": "फ्रीलांस & फुल-टाइम प्रोजेक्ट्स के लिए उपलब्ध",
     "contact.footer.quickLinks": "क्विक लिंक्स",
     "contact.footer.connectWithMe": "सोशल मीडिया",

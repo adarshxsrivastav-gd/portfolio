@@ -28,23 +28,10 @@ const ClaudeIcon = () => (
   </svg>
 );
 
-const PerplexityIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-emerald-600 dark:text-emerald-400">
-    <path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z" />
-    <rect x="2" y="2" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
-
 const NotebookLMIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-yellow-600 dark:text-yellow-400">
     <path d="M19 3H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 19V5h2v14H7zm12 0H11V5h8v14zm-6-8h4v-2h-4v2zm0-4h4V5h-4v2z" />
     <path d="M3 5h2v14H3z" />
-  </svg>
-);
-
-const GrokIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-black dark:text-white">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </svg>
 );
 
@@ -86,8 +73,6 @@ const AI_TOOLS = [
   { id: 3, name: "Claude", descKey: "ai.claude.desc", icon: <ClaudeIcon /> },
   { id: 4, name: "Google Antigravity", descKey: "ai.antigravity.desc", icon: <AntigravityIcon /> },
   { id: 5, name: "NotebookLM", descKey: "ai.notebooklm.desc", icon: <NotebookLMIcon /> },
-  { id: 6, name: "Perplexity", descKey: "ai.perplexity.desc", icon: <PerplexityIcon /> },
-  { id: 7, name: "Grok", descKey: "ai.grok.desc", icon: <GrokIcon /> },
   { id: 8, name: "LoveArt", descKey: "ai.loveart.desc", icon: <LoveArtIcon /> },
   { id: 9, name: "Google Flow", descKey: "ai.googleflow.desc", icon: <GoogleFlowIcon /> },
   { id: 10, name: "Google Pomelli", descKey: "ai.pomelli.desc", icon: <GooglePomelliIcon /> },

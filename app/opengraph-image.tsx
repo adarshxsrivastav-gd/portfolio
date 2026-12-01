@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-export const alt = "Adarsh Srivastav | Graphic Designer & Video Editor";
+export const alt = "Adarsh Srivastav | AI Creative Lead";
 export const size = {
   width: 1200,
   height: 630,
@@ -49,7 +49,7 @@ export default async function Image() {
               marginBottom: 12,
             }}
           >
-            Graphic Designer & Video Editor
+            AI Creative Lead
           </div>
           <div
             style={{
@@ -58,7 +58,7 @@ export default async function Image() {
               color: "#9CA3AF",
             }}
           >
-            AI-Powered Creative Production
+            Full ad films, campaigns and brand content, made with AI
           </div>
         </div>
 

@@ -7,6 +7,7 @@ import Skills from "@/components/Skills";
 import AIToolkit from "@/components/AIToolkit";
 import About from "@/components/About";
 import Brands from "@/components/Brands";
+import WorkWithMe from "@/components/WorkWithMe";
 import Contact from "@/components/Contact";
 import Stats from "@/components/Stats";
 
@@ -29,6 +30,7 @@ export default function Home() {
       <Experience />
       <Skills />
       <AIToolkit />
+      <WorkWithMe />
       <Contact />
     </main>
   );

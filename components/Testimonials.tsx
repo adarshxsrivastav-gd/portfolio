@@ -23,26 +23,41 @@ const TESTIMONIALS: {
     nameKey: "testimonials.t2.name",
     designationKey: "testimonials.t2.designation",
   },
-  {
-    id: 3,
-    quoteKey: "testimonials.t3.quote",
-    nameKey: "testimonials.t3.name",
-    designationKey: "testimonials.t3.designation",
-  },
 ];
+
+function isPlaceholder(value: string): boolean {
+  const trimmed = value.trim();
+  return !trimmed || (trimmed.includes("[") && trimmed.includes("]"));
+}
 
 export default function Testimonials() {
   const { t } = useLanguage();
 
+  const visibleTestimonials = TESTIMONIALS.filter(
+    (item) =>
+      !isPlaceholder(t(item.quoteKey)) &&
+      !isPlaceholder(t(item.nameKey)) &&
+      !isPlaceholder(t(item.designationKey))
+  );
+
+  // Automatically hide the entire section while any placeholder values remain
+  if (visibleTestimonials.length === 0) {
+    return null;
+  }
+
   return (
     <div className="w-full py-6">
       <div className="mb-12 flex flex-col items-center justify-center text-center">
-        <h3 className="text-3xl font-extrabold tracking-tight md:text-5xl text-[#16150F] dark:text-[#F2F0ED]">{t("testimonials.heading")}</h3>
-        <p className="mt-4 text-[#6B6862] dark:text-[#8A8A8F] text-lg">{t("testimonials.subtitle")}</p>
+        <h3 className="text-3xl font-extrabold tracking-tight md:text-5xl text-[#16150F] dark:text-[#F2F0ED]">
+          {t("testimonials.heading")}
+        </h3>
+        <p className="mt-4 text-[#6B6862] dark:text-[#8A8A8F] text-lg">
+          {t("testimonials.subtitle")}
+        </p>
       </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {TESTIMONIALS.map((testimonial, i) => (
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        {visibleTestimonials.map((testimonial, i) => (
           <motion.div
             key={testimonial.id}
             initial={{ opacity: 0, scale: 0.95 }}
@@ -58,8 +73,12 @@ export default function Testimonials() {
               </p>
             </div>
             <div>
-              <h4 className="font-bold text-[#16150F] dark:text-[#F2F0ED] text-base tracking-tight">{t(testimonial.nameKey)}</h4>
-              <p className="text-xs text-[#C2410C] dark:text-[#FF7A18] mt-1 font-bold uppercase tracking-wider">{t(testimonial.designationKey)}</p>
+              <h4 className="font-bold text-[#16150F] dark:text-[#F2F0ED] text-base tracking-tight">
+                {t(testimonial.nameKey)}
+              </h4>
+              <p className="text-xs text-[#C2410C] dark:text-[#FF7A18] mt-1 font-bold uppercase tracking-wider">
+                {t(testimonial.designationKey)}
+              </p>
             </div>
           </motion.div>
         ))}

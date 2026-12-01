@@ -50,7 +50,7 @@ export default function Contact() {
         
         {/* CTA Block */}
         <motion.div 
-          className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#141416] border border-black/[0.08] dark:border-white/[0.08] p-10 md:p-16 mb-24 text-center"
+          className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#141416] border border-black/[0.08] dark:border-white/[0.08] p-6 sm:p-10 md:p-16 mb-24 text-center"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

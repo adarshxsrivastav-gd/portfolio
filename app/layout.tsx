@@ -65,9 +65,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Adarsh Srivastav",
-  jobTitle: "Senior Executive – Graphic Designer",
-  description:
-    "Graphic designer and video editor with 2+ years across education, healthcare and FMCG brands — from metro pillar graphics and hoardings to social campaigns, product creatives and brand mascots. Most of my work is built for Bharat: non-metro, Hindi-first audiences where clarity matters more than trend, and the same asset has to hold up on a hoarding and on WhatsApp. I pair traditional design craft with AI production tools, using Photoshop, Illustrator and Premiere alongside Gemini, Veo and Firefly to move from concept to finished asset faster.",
+  jobTitle: "AI Creative Lead",
+  description: siteDescription,
   url: siteUrl,
   email: "adarshxsrivastav@gmail.com",
   address: {

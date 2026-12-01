@@ -40,7 +40,7 @@ export function LanguageToggle() {
         className={`relative z-10 flex h-full w-[46px] min-w-[44px] items-center justify-center rounded-lg text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] dark:focus-visible:ring-[#FF7A18] ${
           isEn
             ? "font-bold text-[#C2410C] dark:text-[#FF7A18]"
-            : "font-medium text-[#6B6862]/70 dark:text-[#8A8A8F]/70 hover:text-[#16150F] dark:hover:text-[#F2F0ED]"
+            : "font-medium text-[#524F49] dark:text-[#A1A1AA] hover:text-[#16150F] dark:hover:text-[#F2F0ED]"
         }`}
       >
         EN
@@ -61,7 +61,7 @@ export function LanguageToggle() {
         className={`relative z-10 flex h-full w-[46px] min-w-[44px] items-center justify-center rounded-lg text-xs transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] dark:focus-visible:ring-[#FF7A18] ${
           !isEn
             ? "font-bold text-[#C2410C] dark:text-[#FF7A18]"
-            : "font-medium text-[#6B6862]/70 dark:text-[#8A8A8F]/70 hover:text-[#16150F] dark:hover:text-[#F2F0ED]"
+            : "font-medium text-[#524F49] dark:text-[#A1A1AA] hover:text-[#16150F] dark:hover:text-[#F2F0ED]"
         }`}
       >
         हिन्दी
