@@ -48,6 +48,7 @@ export function CinematicVideoCarousel({
   const [isInViewport, setIsInViewport] = useState(true);
   const [isTabVisible, setIsTabVisible] = useState(true);
   const [failedThumbIds, setFailedThumbIds] = useState<Record<string, boolean>>({});
+  const [loadedThumbIds, setLoadedThumbIds] = useState<Record<string, boolean>>({});
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -291,6 +292,7 @@ export function CinematicVideoCarousel({
             const parsed = parseVideoSource(item.videoUrl);
             const isSelected = selectedId === item.id;
             const thumbFailed = failedThumbIds[item.id];
+            const thumbLoaded = Boolean(loadedThumbIds[item.id]);
             const isLandscape = item.aspectRatio === "16:9";
 
             return (
@@ -316,7 +318,16 @@ export function CinematicVideoCarousel({
               >
                 {/* Film Poster Frame (uniform cinema window that respects ratio safely via backdrop) */}
                 <div className="relative h-[320px] sm:h-[340px] w-full overflow-hidden bg-[#121214]">
-                  {parsed.thumbnailUrl && !thumbFailed ? (
+                  {(!parsed.thumbnailUrl || thumbFailed || !thumbLoaded) && (
+                    <div className="absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-2 bg-[#16161A] px-5 text-center">
+                      <Film className="h-7 w-7 text-[#FF6B00]" />
+                      <span className="text-xs font-semibold text-[#F5F5F7]">
+                        {item.title}
+                      </span>
+                    </div>
+                  )}
+
+                  {mounted && parsed.thumbnailUrl && !thumbFailed && (
                     <>
                       {/* Soft ambient backdrop when video is landscape inside tall showcase card */}
                       {isLandscape && (
@@ -327,7 +338,9 @@ export function CinematicVideoCarousel({
                           aria-hidden="true"
                           loading="lazy"
                           referrerPolicy="no-referrer"
-                          className="absolute inset-0 h-full w-full object-cover scale-125 blur-xl opacity-35"
+                          className={`absolute inset-0 h-full w-full object-cover scale-125 blur-xl transition-opacity duration-300 ${
+                            thumbLoaded ? "opacity-35" : "opacity-0"
+                          }`}
                         />
                       )}
                       <div
@@ -341,6 +354,11 @@ export function CinematicVideoCarousel({
                           alt={`${item.title} — ${item.client}`}
                           loading="lazy"
                           referrerPolicy="no-referrer"
+                          onLoad={() =>
+                            setLoadedThumbIds((prev) =>
+                              prev[item.id] ? prev : { ...prev, [item.id]: true }
+                            )
+                          }
                           onError={() =>
                             setFailedThumbIds((prev) => ({
                               ...prev,
@@ -351,17 +369,12 @@ export function CinematicVideoCarousel({
                             isLandscape
                               ? "w-full aspect-video object-cover rounded-lg border border-white/15 shadow-lg"
                               : "h-full w-full object-cover"
-                          } transition-transform duration-500 group-hover:scale-[1.03]`}
+                          } transition-all duration-500 group-hover:scale-[1.03] ${
+                            thumbLoaded ? "opacity-100" : "opacity-0"
+                          }`}
                         />
                       </div>
                     </>
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#16161A] px-5 text-center">
-                      <Film className="h-7 w-7 text-[#FF6B00]" />
-                      <span className="text-xs font-semibold text-[#F5F5F7]">
-                        {item.title}
-                      </span>
-                    </div>
                   )}
 
                   {/* Editorial Slate Overlay for Dark Opening Frame Thumbnails (e.g. Better Nutrition 16:9) */}
