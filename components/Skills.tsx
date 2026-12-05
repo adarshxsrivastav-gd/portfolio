@@ -3,75 +3,94 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { X, Maximize2 } from "lucide-react";
+import { Cpu, Maximize2, Workflow, X } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
-interface ToolCategory {
-  title: string;
-  items: { name: string; icon?: string; darkIcon?: string; invertOnDark?: boolean }[];
+interface ToolPill {
+  name: string;
+  iconLight?: string;
+  iconDark?: string;
 }
 
-const TOOL_CATEGORIES: ToolCategory[] = [
-  {
-    title: "Design & Branding",
-    items: [
-      { name: "Adobe Photoshop", icon: "/icons/adobephotoshop.svg", invertOnDark: true },
-      { name: "Adobe Illustrator", icon: "/icons/adobeillustrator.svg", invertOnDark: true },
-      { name: "CorelDRAW", icon: "/icons/coreldraw.svg", invertOnDark: true },
-      { name: "Adobe InDesign", icon: "/icons/adobeindesign.svg", invertOnDark: true },
-      { name: "Canva", icon: "/icons/canva.svg", invertOnDark: true },
-      { name: "Figma", icon: "/icons/figma.svg", invertOnDark: true },
-    ],
-  },
-  {
-    title: "Video & Motion",
-    items: [
-      { name: "Premiere Pro", icon: "/icons/adobepremierepro.svg", invertOnDark: true },
-      { name: "After Effects", icon: "/icons/adobeaftereffects.svg", invertOnDark: true },
-      { name: "Storyboarding & Scripting" },
-      { name: "2D Motion Design" },
-    ],
-  },
-  {
-    title: "AI Films & Advertising",
-    items: [
-      { name: "Higgsfield AI", icon: "/icons/higgsfield-light.svg", darkIcon: "/icons/higgsfield-dark.svg" },
-      { name: "Google Veo & Flow", icon: "/icons/google.svg" },
-      { name: "Adobe Firefly", icon: "/icons/adobecreativecloud.svg", invertOnDark: true },
-      { name: "LoveArt" },
-      { name: "Google Pomelli", icon: "/icons/google.svg" },
-    ],
-  },
-  {
-    title: "Creative Automation",
-    items: [
-      { name: "Photoshop & Illustrator Scripting" },
-      { name: "Premiere & After Effects Pipelines" },
-      { name: "CorelDRAW Batch & Template Flows" },
-      { name: "Canva Brand Scale Systems" },
-    ],
-  },
-  {
-    title: "Research & Strategy",
-    items: [
-      { name: "Gemini", icon: "/icons/gemini.svg" },
-      { name: "Claude", icon: "/icons/claude.svg" },
-      { name: "ChatGPT", icon: "/icons/openai.svg", invertOnDark: true },
-      { name: "NotebookLM", icon: "/icons/notebooklm.svg", invertOnDark: true },
-    ],
-  },
-  {
-    title: "AI-Assisted Development",
-    items: [
-      { name: "Google Antigravity", icon: "/icons/antigravity.svg" },
-      { name: "Creative Tech Direction" },
-      { name: "Rapid Brand Prototyping" },
-    ],
-  },
+const CREATIVE_TOOLS: ToolPill[] = [
+  { name: "Photoshop", iconLight: "/icons/adobephotoshop.svg" },
+  { name: "Illustrator", iconLight: "/icons/adobeillustrator.svg" },
+  { name: "Premiere Pro", iconLight: "/icons/adobepremierepro.svg" },
+  { name: "After Effects", iconLight: "/icons/adobeaftereffects.svg" },
+  { name: "InDesign", iconLight: "/icons/adobeindesign.svg" },
+  { name: "CorelDRAW", iconLight: "/icons/coreldraw.svg" },
+  { name: "Canva", iconLight: "/icons/canva.svg" },
+  { name: "Figma", iconLight: "/icons/figma.svg" },
 ];
 
+const AI_TOOLS: ToolPill[] = [
+  {
+    name: "Higgsfield AI",
+    iconLight: "/icons/higgsfield-light.svg",
+    iconDark: "/icons/higgsfield-dark.svg",
+  },
+  { name: "Gemini", iconLight: "/icons/gemini.svg" },
+  { name: "Claude", iconLight: "/icons/claude.svg" },
+  {
+    name: "ChatGPT",
+    iconLight: "/icons/openai-light.svg",
+    iconDark: "/icons/openai-dark.svg",
+  },
+  { name: "Google Antigravity", iconLight: "/icons/antigravity.svg" },
+  {
+    name: "NotebookLM",
+    iconLight: "/icons/notebooklm-light.svg",
+    iconDark: "/icons/notebooklm-dark.svg",
+  },
+  { name: "Adobe Firefly", iconLight: "/icons/adobecreativecloud.svg" },
+  { name: "Google Flow", iconLight: "/icons/google.svg" },
+  { name: "Google Pomelli", iconLight: "/icons/google.svg" },
+  { name: "LoveArt" },
+];
+
+const AUTOMATION_CAPABILITIES = [
+  "Adobe Creative Cloud Automation",
+  "CorelDRAW Automation",
+  "Canva Automation",
+  "AI-Assisted Web Development (Built with AI. Directed by Me.)",
+];
+
+function ToolBadge({ tool }: { tool: ToolPill }) {
+  return (
+    <span className="inline-flex items-center gap-2.5 rounded-full border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#141416] px-4 py-2 text-xs sm:text-sm font-medium text-[#16150F] dark:text-[#F2F0ED] transition-colors hover:border-[#C2410C]/35 dark:hover:border-[#FF6B00]/35">
+      {tool.iconLight && tool.iconDark ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={tool.iconLight}
+            alt=""
+            aria-hidden="true"
+            className="h-4 w-4 object-contain dark:hidden"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={tool.iconDark}
+            alt=""
+            aria-hidden="true"
+            className="hidden h-4 w-4 object-contain dark:block rounded-[3px]"
+          />
+        </>
+      ) : tool.iconLight ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={tool.iconLight}
+          alt=""
+          aria-hidden="true"
+          className="h-4 w-4 object-contain"
+        />
+      ) : null}
+      <span>{tool.name}</span>
+    </span>
+  );
+}
+
 export default function Skills() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [isCertLightboxOpen, setIsCertLightboxOpen] = useState(false);
   const [claudeImageError, setClaudeImageError] = useState(false);
   const [claudeImageLoaded, setClaudeImageLoaded] = useState(false);
@@ -95,138 +114,132 @@ export default function Skills() {
     };
     if (isCertLightboxOpen) {
       window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
     };
   }, [isCertLightboxOpen]);
 
   return (
     <section
       id="skills"
-      className="relative z-10 bg-[#FAF8F5] dark:bg-[#080808] px-6 sm:px-8 py-24 md:py-28 text-[#16150F] dark:text-[#F5F5F7] md:px-24 border-b border-black/[0.08] dark:border-white/[0.10] transition-colors duration-300"
+      className="relative z-10 bg-[#FAF8F5] dark:bg-[#0B0B0C] px-6 sm:px-8 py-24 md:py-28 text-[#16150F] dark:text-[#F2F0ED] md:px-24 border-b border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-14">
           <p className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF6B00] mb-2">
-            Capabilities &amp; Tool Stack
+            Tools, Workflows &amp; Recognition
           </p>
-          <h3 className="text-3xl font-bold tracking-tight md:text-5xl text-[#16150F] dark:text-[#F5F5F7]">
-            Professional tool{" "}
-            <span className="font-serif-italic font-normal text-[#C2410C] dark:text-[#FF6B00]">
-              stack
-            </span>
-            .
+          <h3 className="text-3xl font-extrabold tracking-tight md:text-5xl text-[#16150F] dark:text-[#F2F0ED]">
+            {lang === "hi" ? (
+              t("skills.heading")
+            ) : (
+              <>
+                Professional{" "}
+                <span className="font-serif-italic font-normal text-[#C2410C] dark:text-[#FF6B00]">
+                  tools
+                </span>{" "}
+                &amp; skills
+              </>
+            )}
           </h3>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Categorized Capabilities (zero arbitrary percentages) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {TOOL_CATEGORIES.map((category, idx) => (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: idx * 0.05, duration: 0.45 }}
-                className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#101010] p-6"
-              >
-                <h4 className="text-base font-bold text-[#16150F] dark:text-[#F5F5F7] mb-4">
-                  {category.title}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {category.items.map((tool) => (
-                    <span
-                      key={tool.name}
-                      className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] dark:border-white/[0.10] bg-[#FAF8F5] dark:bg-[#202024] px-3 py-1.5 text-xs sm:text-sm font-medium text-[#16150F] dark:text-[#F5F5F7]"
-                    >
-                      {tool.icon && tool.darkIcon ? (
-                        <>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={tool.icon}
-                            alt=""
-                            aria-hidden="true"
-                            className="h-3.5 w-3.5 object-contain dark:hidden"
-                          />
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={tool.darkIcon}
-                            alt=""
-                            aria-hidden="true"
-                            className="hidden h-3.5 w-3.5 object-contain dark:block rounded-[3px]"
-                          />
-                        </>
-                      ) : tool.icon ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={tool.icon}
-                          alt=""
-                          aria-hidden="true"
-                          className={`h-3.5 w-3.5 object-contain ${
-                            tool.invertOnDark ? "dark:invert dark:brightness-125" : ""
-                          }`}
-                        />
-                      ) : null}
-                      <span>{tool.name}</span>
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Left Column: Clean Creative Tools + AI Tools + Compact Automation Strip */}
+          <div className="lg:col-span-7 space-y-10 min-w-0">
+            <div>
+              <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-[#6B6862] dark:text-[#8A8A8F]">
+                Creative Software
+              </h4>
+              <div className="flex flex-wrap gap-2.5">
+                {CREATIVE_TOOLS.map((tool) => (
+                  <ToolBadge key={tool.name} tool={tool} />
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-[#6B6862] dark:text-[#8A8A8F]">
+                AI Stack
+              </h4>
+              <div className="flex flex-wrap gap-2.5">
+                {AI_TOOLS.map((tool) => (
+                  <ToolBadge key={tool.name} tool={tool} />
+                ))}
+              </div>
+            </div>
+
+            {/* Small, Integrated Workflow Automation & AI-Assisted Direction Component */}
+            <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#141416] p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF6B00] mb-3">
+                <Workflow className="h-3.5 w-3.5" />
+                <span>Workflow Automation &amp; AI Direction</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {AUTOMATION_CAPABILITIES.map((cap) => (
+                  <span
+                    key={cap}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-black/[0.07] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#0B0B0C] px-3 py-1.5 text-xs font-medium text-[#16150F] dark:text-[#D4D4D8]"
+                  >
+                    <Cpu className="h-3 w-3 text-[#C2410C] dark:text-[#FF6B00]" />
+                    <span>{cap}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Right Column: Soft Skills, Languages, Certifications */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#101010] p-6">
-              <h4 className="mb-4 text-base font-bold text-[#16150F] dark:text-[#F5F5F7]">
+          {/* Right Column: Soft Skills, Languages, Claude 101 Recognition */}
+          <div className="lg:col-span-5 space-y-10 min-w-0">
+            <div>
+              <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-[#6B6862] dark:text-[#8A8A8F]">
                 {t("skills.softSkills")}
               </h4>
               <div className="flex flex-wrap gap-2.5">
                 {SOFT_SKILLS.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-black/[0.08] dark:border-white/[0.10] bg-[#FAF8F5] dark:bg-[#202024] px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#16150F] dark:text-[#F5F5F7]"
+                    className="rounded-full border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#141416] px-4 py-2 text-xs sm:text-sm font-medium text-[#16150F] dark:text-[#F2F0ED]"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
+            </div>
 
-              <h4 className="mt-6 mb-3 text-base font-bold text-[#16150F] dark:text-[#F5F5F7]">
+            <div>
+              <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-[#6B6862] dark:text-[#8A8A8F]">
                 {t("skills.languages")}
               </h4>
               <div className="flex flex-wrap gap-2.5">
-                {LANGUAGES.map((lang) => (
+                {LANGUAGES.map((l) => (
                   <span
-                    key={lang}
-                    className="rounded-full border border-black/[0.08] dark:border-white/[0.10] bg-[#FAF8F5] dark:bg-[#202024] px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#16150F] dark:text-[#F5F5F7]"
+                    key={l}
+                    className="rounded-full border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#141416] px-4 py-2 text-xs sm:text-sm font-medium text-[#16150F] dark:text-[#F2F0ED]"
                   >
-                    {lang}
+                    {l}
                   </span>
                 ))}
               </div>
             </div>
 
-            {/* Verified Certification: Claude 101 */}
-            <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#101010] p-6 flex flex-col justify-between space-y-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF6B00] mb-1">
-                  {t("skills.certifications")}
-                </p>
-                <h5 className="text-lg font-bold text-[#16150F] dark:text-[#F5F5F7]">
-                  {t("skills.cert1.title")}
-                </h5>
-                <p className="mt-1 text-sm text-[#52504A] dark:text-[#A1A1AA]">
-                  {t("skills.cert1.issuer")}
-                </p>
-                <p className="mt-2 text-sm text-[#52504A] dark:text-[#A1A1AA]">
-                  {t("skills.cert1.body")}
-                </p>
-              </div>
+            <div>
+              <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-[#6B6862] dark:text-[#8A8A8F]">
+                {t("skills.certifications")}
+              </h4>
+              <div className="editorial-card-hover rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#141416] p-5 flex flex-col space-y-4">
+                <div>
+                  <h5 className="text-base sm:text-lg font-bold text-[#16150F] dark:text-[#F2F0ED]">
+                    {t("skills.cert1.title")}
+                  </h5>
+                  <p className="mt-1 text-xs sm:text-sm text-[#6B6862] dark:text-[#8A8A8F]">
+                    {t("skills.cert1.issuer")}
+                  </p>
+                </div>
 
-              <div className="pt-1">
                 <div
                   onClick={() => setIsCertLightboxOpen(true)}
                   onKeyDown={(e) => {
@@ -238,50 +251,46 @@ export default function Skills() {
                   tabIndex={0}
                   role="button"
                   aria-label={t("skills.cert1.ariaLabel")}
-                  className="group relative w-full aspect-[4/3] overflow-hidden rounded-xl border border-black/[0.08] dark:border-white/[0.10] bg-[#FAF8F5] dark:bg-[#080808] p-1.5 cursor-pointer transition-all hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="group relative w-full aspect-[4/3] overflow-hidden rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#0B0B0C] p-1.5 cursor-pointer transition-all hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                 >
-                  <div className="relative w-full h-full overflow-hidden rounded-lg bg-white dark:bg-[#101010] flex items-center justify-center">
+                  <div className="relative w-full h-full overflow-hidden rounded bg-white dark:bg-[#101010] flex items-center justify-center">
                     {!claudeImageError && (
                       <Image
                         src={claudeImgSrc}
                         alt={t("skills.cert1.ariaLabel")}
                         fill
-                        loading="lazy"
-                        className={`object-cover object-top transition-transform duration-300 group-hover:scale-105 ${
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        className={`object-contain transition-opacity duration-300 ${
                           claudeImageLoaded ? "opacity-100" : "opacity-0"
                         }`}
-                        onError={() => setClaudeImageError(true)}
                         onLoad={() => setClaudeImageLoaded(true)}
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                        onError={() => setClaudeImageError(true)}
                       />
                     )}
-
                     {(!claudeImageLoaded || claudeImageError) && (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center select-none bg-[#FAF8F5] dark:bg-[#101010]">
-                        <span className="text-xs sm:text-sm font-medium text-[#52504A] dark:text-[#A1A1AA]">
+                      <div className="flex flex-col items-center justify-center p-4 text-center">
+                        <span className="text-xs font-medium text-[#6B6862] dark:text-[#8A8A8F]">
                           {t("skills.cert1.fallback")}
                         </span>
                       </div>
                     )}
-
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 rounded-lg">
-                      <span className="flex items-center gap-1.5 text-xs font-medium text-white bg-black/75 px-3 py-1.5 rounded-full border border-white/10">
-                        <Maximize2 className="h-3.5 w-3.5 text-[#FF6B00]" />
-                        <span>{t("skills.cert1.viewLabel")}</span>
-                      </span>
-                    </div>
+                    {claudeImageLoaded && !claudeImageError && (
+                      <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-200 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <span className="flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 text-xs font-semibold text-white">
+                          <Maximize2 className="h-3.5 w-3.5" />
+                          <span>{t("skills.cert1.viewLabel")}</span>
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
-                <p className="mt-2 text-xs text-[#52504A] dark:text-[#A1A1AA]">
-                  {t("skills.cert1.issuedBy")}
-                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Certificate Lightbox Modal */}
       <AnimatePresence>
         {isCertLightboxOpen && (
           <motion.div
@@ -289,42 +298,46 @@ export default function Skills() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsCertLightboxOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-sm cursor-pointer"
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/85 p-4 md:p-10 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] max-w-[90vw] overflow-hidden rounded-xl border border-white/10 bg-[#101010] p-2 sm:p-4 text-white shadow-2xl cursor-default"
+              className="relative max-h-[90vh] max-w-4xl w-full flex flex-col items-center justify-center rounded-2xl overflow-hidden bg-white dark:bg-[#141416] border border-black/15 dark:border-white/15 p-3 sm:p-5 shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setIsCertLightboxOpen(false)}
-                className="absolute top-3 right-3 z-10 rounded-full bg-black/70 p-2 text-white transition-colors hover:bg-black"
+                className="absolute top-3 right-3 z-20 rounded-full bg-black/75 p-2.5 text-white hover:bg-[#FF6B00] hover:text-[#080808] transition-colors focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
                 aria-label={t("skills.closeModal")}
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="relative aspect-[4/3] w-[85vw] max-w-[800px] h-auto overflow-hidden rounded-lg bg-[#080808]">
+              <div className="relative w-full aspect-[4/3] max-h-[75vh] overflow-hidden rounded-lg bg-[#FAF8F5] dark:bg-[#0B0B0C] flex items-center justify-center">
                 {!claudeImageError ? (
                   <Image
                     src={claudeImgSrc}
                     alt={t("skills.cert1.ariaLabel")}
                     fill
                     className="object-contain"
+                    sizes="90vw"
                     priority
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center text-[#A1A1AA]">
-                    <p className="text-base font-semibold text-white mb-2">
-                      {t("skills.cert1.title")}
-                    </p>
-                    <p className="text-sm">{t("skills.cert1.issuer")}</p>
-                  </div>
+                  <p className="text-sm text-[#6B6862] dark:text-[#8A8A8F]">
+                    {t("skills.cert1.fallback")}
+                  </p>
                 )}
               </div>
+              <p className="mt-3 text-xs sm:text-sm font-medium text-[#52504A] dark:text-[#A1A1AA] text-center">
+                {t("skills.cert1.title")} — {t("skills.cert1.issuedBy")}
+              </p>
             </motion.div>
           </motion.div>
         )}

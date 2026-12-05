@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download, Menu, Search, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageToggle } from "./LanguageToggle";
@@ -83,10 +83,6 @@ export function HeaderActions() {
         : "beyond-execution"
       : activeSection;
 
-  const openCommandMenu = () => {
-    window.dispatchEvent(new CustomEvent("open-command-menu"));
-  };
-
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center px-3 sm:px-6 pt-3 sm:pt-5">
       <nav
@@ -144,19 +140,8 @@ export function HeaderActions() {
           })}
         </div>
 
-        {/* Right: Quick Command, Resume, Language & Theme */}
+        {/* Right: Resume, Language & Theme */}
         <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          <button
-            type="button"
-            onClick={openCommandMenu}
-            title="Quick Navigation (Ctrl+K)"
-            aria-label="Search quick navigation"
-            className="hidden lg:inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.10] dark:border-white/[0.10] bg-black/[0.03] dark:bg-white/[0.04] px-3 text-xs font-medium text-[#52504A] dark:text-[#A1A1AA] hover:text-[#16150F] dark:hover:text-[#F5F5F7] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
-          >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="text-[11px] font-semibold">Search</span>
-          </button>
-
           <a
             href="/resume.pdf"
             download

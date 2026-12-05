@@ -7,8 +7,6 @@ import Expertise from "@/components/Expertise";
 import BeyondExecution from "@/components/BeyondExecution";
 import Experience from "@/components/Experience";
 import MyProgress from "@/components/MyProgress";
-import CreativeInnovationLab from "@/components/CreativeInnovationLab";
-import AIToolkit from "@/components/AIToolkit";
 import Skills from "@/components/Skills";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
@@ -19,35 +17,33 @@ export default function Home() {
       {/* 1. Original locked cinematic hero */}
       <HeroSection />
 
-      {/* 2. Signature post-hero transition + 4 core pillars */}
+      {/* 2. Concise editorial introduction */}
       <IntroSection />
 
-      {/* 3. Verified impact metrics & trusted brands */}
+      {/* 3. Verified impact strip & trusted brands */}
       <Stats />
       <Brands />
 
-      {/* 4. Selected work exact order: 01 Molly Showcase, 02 AI Films & Ads (RTL), 03 Edited Motion, 04 Design Expertise */}
+      {/* 4. Selected work sequence: 01 Molly, 02 AI Films & Ads (RTL Carousel), 03 Edited Films & Motion (RTL Carousel), 04 Design Expertise */}
       <SelectedWork />
       <Expertise />
 
-      {/* 5. Leadership and strategic expertise */}
+      {/* 5. Leadership & strategic highlights */}
       <BeyondExecution />
 
-      {/* 6. Professional experience timeline & education */}
+      {/* 6. Experience timeline & education */}
       <Experience />
 
-      {/* 7. My Progress — 5-stage career evolution */}
+      {/* 7. Compact 5-stage visual progress */}
       <MyProgress />
 
-      {/* 8. Creative Technology, Automation & Complete Tool Stack */}
-      <CreativeInnovationLab />
-      <AIToolkit />
+      {/* 8. Clean Creative Tools, AI Stack (incl. Higgsfield AI), Compact Automation Strip & Claude 101 */}
       <Skills />
 
-      {/* 9. About me & positioning summary */}
+      {/* 9. Restored authentic About Me */}
       <About />
 
-      {/* 10 & 11. Closing CTA ("Ready to build what's next?") & Recruitment Footer */}
+      {/* 10. Closing CTA ("Ready to build what's next?") & Restored Contact / Footer */}
       <Contact />
     </main>
   );

@@ -4,7 +4,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider, LanguageContentWrapper } from "@/components/LanguageProvider";
 import { HeaderActions } from "@/components/HeaderActions";
-import { CommandMenu } from "@/components/CommandMenu";
 import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -137,10 +136,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LanguageProvider>
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <MotionConfig reducedMotion="user">
               <HeaderActions />
-              <CommandMenu />
               <LanguageContentWrapper>{children}</LanguageContentWrapper>
             </MotionConfig>
           </ThemeProvider>

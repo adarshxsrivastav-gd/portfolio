@@ -1,18 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { useLanguage } from "./LanguageProvider";
-
-const emptySubscribe = () => () => {};
 
 export function LanguageToggle() {
   const { lang, setLang, t } = useLanguage();
-  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
-
-  if (!mounted) {
-    return <div className="h-11 sm:h-9 w-[96px] flex-shrink-0" aria-hidden="true" />;
-  }
-
   const isEn = lang === "en";
 
   return (

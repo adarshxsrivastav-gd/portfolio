@@ -456,23 +456,23 @@ export function CinematicVideoCarousel({
             aria-modal="true"
             aria-label={`${activeModalItem.title} — Cinema Mode`}
             onClick={closeModal}
-            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/92 p-4 sm:p-6 md:p-10 backdrop-blur-md"
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 dark:bg-black/92 p-4 sm:p-6 md:p-10 backdrop-blur-md"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative flex flex-col w-full max-w-4xl max-h-[92vh] rounded-2xl border border-white/15 bg-[#0D0D10] p-4 sm:p-6 shadow-2xl overflow-hidden"
+              className="relative flex flex-col w-full max-w-4xl max-h-[92vh] rounded-2xl border border-black/[0.12] dark:border-white/15 bg-white dark:bg-[#0D0D10] text-[#16150F] dark:text-white p-4 sm:p-6 shadow-2xl overflow-hidden transition-colors duration-300"
             >
               {/* Modal Top Bar */}
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-black/[0.08] dark:border-white/10">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#FF6B00] mb-1">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF6B00] mb-1">
                     <span>{activeModalItem.client}</span>
-                    <span className="text-white/30">·</span>
+                    <span className="text-black/25 dark:text-white/30">·</span>
                     <span>{activeModalItem.category}</span>
-                    <span className="text-white/30">·</span>
+                    <span className="text-black/25 dark:text-white/30">·</span>
                     <span>{activeModalItem.aspectRatio}</span>
                   </div>
-                  <h4 className="text-lg sm:text-xl font-bold text-white truncate">
+                  <h4 className="text-lg sm:text-xl font-bold text-[#16150F] dark:text-white truncate">
                     {activeModalItem.title}
                   </h4>
                 </div>
@@ -482,7 +482,7 @@ export function CinematicVideoCarousel({
                   onClick={closeModal}
                   aria-label="Close Cinema Mode"
                   autoFocus
-                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#FF6B00] hover:text-[#080808] hover:border-[#FF6B00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-black/[0.12] dark:border-white/20 bg-black/[0.04] dark:bg-white/10 text-[#16150F] dark:text-white hover:bg-[#C2410C] dark:hover:bg-[#FF6B00] hover:text-white dark:hover:text-[#080808] hover:border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -525,8 +525,8 @@ export function CinematicVideoCarousel({
               </div>
 
               {/* Bottom Caption + Prev/Next Cinema Navigation */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
-                <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xl">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-black/[0.08] dark:border-white/10">
+                <p className="text-xs sm:text-sm text-[#52504A] dark:text-[#A1A1AA] max-w-xl">
                   {activeModalItem.description}
                 </p>
 
@@ -538,12 +538,12 @@ export function CinematicVideoCarousel({
                         prev === null ? 0 : (prev - 1 + items.length) % items.length
                       )
                     }
-                    className="inline-flex h-9 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-semibold text-white hover:border-[#FF6B00]/60 hover:text-[#FF6B00] transition-colors"
+                    className="inline-flex h-9 items-center gap-1 rounded-full border border-black/[0.12] dark:border-white/15 bg-black/[0.03] dark:bg-white/5 px-3 text-xs font-semibold text-[#16150F] dark:text-white hover:border-[#C2410C]/60 dark:hover:border-[#FF6B00]/60 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
                   </button>
-                  <span className="text-xs font-mono text-[#A1A1AA] px-1">
+                  <span className="text-xs font-mono text-[#6B6862] dark:text-[#A1A1AA] px-1">
                     {modalItemIndex !== null ? modalItemIndex + 1 : 1} / {items.length}
                   </span>
                   <button
@@ -553,7 +553,7 @@ export function CinematicVideoCarousel({
                         prev === null ? 0 : (prev + 1) % items.length
                       )
                     }
-                    className="inline-flex h-9 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-semibold text-white hover:border-[#FF6B00]/60 hover:text-[#FF6B00] transition-colors"
+                    className="inline-flex h-9 items-center gap-1 rounded-full border border-black/[0.12] dark:border-white/15 bg-black/[0.03] dark:bg-white/5 px-3 text-xs font-semibold text-[#16150F] dark:text-white hover:border-[#C2410C]/60 dark:hover:border-[#FF6B00]/60 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />
