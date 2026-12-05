@@ -1,9 +1,35 @@
-# Portfolio Upgrade Progress
+# Adarsh Srivastav — Portfolio 2.0 Implementation Log
 
-- [x] Phase 1: Text — DONE (updated hero, about, page title, and meta description in lib/i18n.ts and app/layout.tsx)
-- [x] Phase 2: Selected Work — DONE (added AI Films & Ads and Edited Films & Motion cards in SelectedWork.tsx matching Molly template, verified 99 Decor removed)
-- [x] Phase 3: /ai-ad-films Page — DONE (added 9 AI film cards with Google Drive URLs, VideoShowcase grid/lightbox, and Google Drive folder CTA)
-- [x] Phase 4: /video-and-motions Page — DONE (added 9 edited films & motion cards with Drive URLs, kept Independence Day & Raksha Bandhan reels, added Drive folder link)
-- [x] Phase 5: Video Playback and Thumbnails — DONE (verified Drive thumbnails, lazy-on-open preview iframes, YouTube embed support, and clean lint/build)
-- [x] Phase 6: Cleanup, Hire and SEO — DONE (skill tags, removed Grok/Perplexity/MR. UP-UK 2019, auto-hidden testimonials, Work with me card, hero overflow/contrast fix, OG/Twitter tags)
-- [x] Phase 7: Test — DONE (verified /, /ai-ad-films, /video-and-motions at 375px, 768px, 1440px in light/dark mode; 18/18 Drive thumbnails loaded, lightboxes open/close cleanly, 308 redirects & sitemap verified, npm run build passed)
+## Professional Positioning
+- **Name:** Adarsh Srivastav
+- **Primary Title:** Multidisciplinary Creative & Marketing Professional
+- **Supporting Positioning:** Marketing Strategy · Creative Leadership · AI Innovation
+- **Core Pillars:** 01 Strategy (Think) · 02 Creativity (Create) · 03 Technology (Innovate) · 04 Leadership (Lead)
+- **Location & Mobility:** Lucknow, UP · Open to Relocation (Assistant Manager / Manager & Strategic Creative Roles)
+- **Truthfulness Guardrails:** Zero invented metrics, zero fake client testimonials, transparent AI-assisted web attribution (*"Built with AI. Directed by Me."* via Google Antigravity).
+
+## Locked Elements Preserved
+- Original cinematic portrait canvas scrubber (`ScrollyCanvas.tsx` + `public/sequence/frame_000.png`–`frame_119.png`).
+- Restored downward scroll fade & translation in `Overlay.tsx` (`y: [0, 35, 70, 105]`, `opacity: [1, 0.75, 0.4, 0]`).
+- Permanent `308` redirects in `next.config.ts` and `AI Films & Ads` canonical title.
+
+## Architecture & Section Order (`app/page.tsx`)
+1. Locked Cinematic Hero (`HeroSection`)
+2. Warm Ivory Editorial Intro + 4 Pillars (`IntroSection`)
+3. Verified Impact & Trusted Brands (`Stats` + `Brands`)
+4. Selected Work Exact Sequence:
+   - `01. Molly Showcase` (`/work/molly-mascot`)
+   - `02. AI Films & Ads` (Continuous Right-to-Left RTL `CinematicVideoCarousel` + Cinema Mode Lightbox across all 9 real Google Drive films + `/ai-ad-films`)
+   - `03. Edited Films & Motion` (`/video-and-motions`)
+   - `04. Design Expertise` (7 specialized galleries)
+5. Leadership & Strategic Expertise (`BeyondExecution`)
+6. Professional Experience & Education (`Experience`)
+7. `My Progress` — 5-Stage Capability Evolution (`MyProgress`)
+8. `Creative Technology & Automation` + Tool Stack + `Higgsfield AI` (`CreativeInnovationLab`, `AIToolkit`, `Skills`)
+9. About Me (`About`)
+10. `Ready to build what's next?` Closing CTA & Numbered Footer (`Contact`)
+
+## Asset Integrity & Tool Logos
+- Replaced inline/placeholder SVGs (`ps.svg`, `ai.svg`, `ae.svg`, `pr.svg`, `id.svg`, `cd.svg`, broken `coreldraw.svg`, `$` path for Google Flow, 5-point star for Claude) with verified official brand vectors stored locally under `public/icons/`.
+- Added `Higgsfield AI` with light (`higgsfield-light.svg`) and dark (`higgsfield-dark.svg`) official marks.
+- Added exact `9:16` / `16:9` aspect metadata across all 18 real Google Drive video items (`lib/videoCatalog.ts`) so Cinema Mode preserves portrait & widescreen framing cleanly.

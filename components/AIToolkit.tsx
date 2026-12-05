@@ -3,87 +3,133 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageProvider";
 
-const ChatGPTIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
-    <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.073zM8.722 3.4687a4.9126 4.9126 0 0 1 8.56 0l1.107 1.918H14.075a7.4812 7.4812 0 0 0-6.48 3.744l-2.146 3.717-1.11-1.921a4.9125 4.9125 0 0 1 4.383-7.458zm10.749 6.2778a4.914 4.914 0 0 1 2.457 4.269A4.914 4.914 0 0 1 20.088 17.5h-2.214l-4.331-7.5H23.11l-3.638-6.302a4.9113 4.9113 0 0 1 1.748 6.048zm-8.834 10.784a4.9126 4.9126 0 0 1-8.56 0l-1.107-1.918h4.314a7.481 7.481 0 0 0 6.48-3.743l2.146-3.717 1.11 1.921a4.9125 4.9125 0 0 1-4.383 7.457zm-1.848-15.06h-5.9a4.9114 4.9114 0 0 1-1.749-6.048 4.9106 4.9106 0 0 1 6.634-1.78l3.639 2.102-2.146 3.717a7.49 7.49 0 0 0-1.879 4.343l1.401-2.334zM12 15.658a3.658 3.658 0 1 1 0-7.316 3.658 3.658 0 0 1 0 7.316z" />
-  </svg>
-);
+interface ToolkitItem {
+  id: string;
+  name: string;
+  descKey:
+    | "ai.gemini.desc"
+    | "ai.chatgpt.desc"
+    | "ai.claude.desc"
+    | "ai.antigravity.desc"
+    | "ai.notebooklm.desc"
+    | "ai.loveart.desc"
+    | "ai.googleflow.desc"
+    | "ai.pomelli.desc"
+    | "ai.higgsfield.desc";
+  iconLight?: string;
+  iconDark?: string;
+  invertOnDark?: boolean;
+  monogram?: string;
+}
 
-const GeminiIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-blue-500">
-    <path d="M12 24c-.11 0-.21-.03-.3-.1-.08-.06-.15-.14-.2-.23l-3.23-7.54-7.54-3.23c-.23-.1-.36-.33-.33-.58.02-.24.19-.44.43-.5l7.63-1.83 1.83-7.63c.06-.24.26-.41.5-.43.25-.03.48.1.58.33l3.23 7.54 7.54 3.23c.23.1.36.33.33.58-.02.24-.19.44-.43.5l-7.63 1.83-1.83 7.63c-.06.24-.26.41-.5.43-.03.01-.06.01-.08.01zm-3.04-8.79l2.58 6.03 1.5-6.24 6.24-1.5-6.03-2.58-1.5 6.24-2.79.05z" />
-    <path d="M11 13H5V7h6v6z" fill="url(#gemini-grad)" />
-    <defs>
-      <linearGradient id="gemini-grad" x1="5" y1="7" x2="11" y2="13" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#4285F4" />
-        <stop offset="1" stopColor="#EA4335" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+const TOOL_DESCRIPTIONS: Record<ToolkitItem["descKey"], { en: string; hi: string }> = {
+  "ai.higgsfield.desc": {
+    en: "AI cinematography, dynamic camera motion & ad film visuals",
+    hi: "AI सिनेमैटोग्राफ़ी, कैमरा मोशन और ऐड फ़िल्म विज़ुअल्स",
+  },
+  "ai.gemini.desc": {
+    en: "Research, strategic ideation & multimodal creative synthesis",
+    hi: "रिसर्च, स्ट्रैटेजिक आइडियाज़ और मल्टीमोडल क्रिएटिव सिंथेसिस",
+  },
+  "ai.chatgpt.desc": {
+    en: "Copywriting, concepting & narrative scripting",
+    hi: "कॉपीराइटिंग, कॉन्सेप्टिंग और स्क्रिप्टिंग",
+  },
+  "ai.claude.desc": {
+    en: "Strategic critique, structured reasoning & workflow design",
+    hi: "स्ट्रैटेजिक विश्लेषण और क्रिएटिव वर्कफ़्लो डिज़ाइन",
+  },
+  "ai.antigravity.desc": {
+    en: "AI-assisted web development powering adarshsrivastav.in",
+    hi: "AI-असिस्टेड वेब डेवलपमेंट — adarshsrivastav.in का निर्माण",
+  },
+  "ai.notebooklm.desc": {
+    en: "Structuring campaign research, briefs & reference notes",
+    hi: "कैंपेन रिसर्च, ब्रीफ्स और प्रोजेक्ट नोट्स ऑर्गेनाइज़ करना",
+  },
+  "ai.loveart.desc": {
+    en: "AI visual concepting & art-directed imagery",
+    hi: "विज़ुअल कॉन्सेप्ट्स के लिए AI इमेज जनरेशन",
+  },
+  "ai.googleflow.desc": {
+    en: "AI filmmaking sequences, scene continuity & creative pipelines",
+    hi: "AI फ़िल्ममेकिंग सीक्वेंस और क्रिएटिव पाइपलाइन्स",
+  },
+  "ai.pomelli.desc": {
+    en: "On-brand visual campaign variation & identity exploration",
+    hi: "ब्रांड एसेट वेरिएशन और विज़ुअल आइडेंटिटी एक्सप्लोरेशन",
+  },
+};
 
-const ClaudeIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-[#D97757]">
-    <path d="M12 0l2.5 8.5H24l-7.5 5.2 2.7 8.3L12 16.2 6.8 22l2.7-8.3L2 8.5h9.5L12 0z" />
-  </svg>
-);
-
-const NotebookLMIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-yellow-600 dark:text-yellow-400">
-    <path d="M19 3H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 19V5h2v14H7zm12 0H11V5h8v14zm-6-8h4v-2h-4v2zm0-4h4V5h-4v2z" />
-    <path d="M3 5h2v14H3z" />
-  </svg>
-);
-
-const LoveArtIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-pink-500">
-    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-    <circle cx="16" cy="7" r="1.5" fill="white" />
-    <path d="M15 5h2v2h-2z" fill="white" />
-  </svg>
-);
-
-const AntigravityIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-indigo-500">
-    <path d="M21 12A9 9 0 1 1 12 3c2.4 0 4.6 1 6.1 2.6" />
-    <path d="M12 12h8" />
-    <path d="M12 12L12 3" />
-    <path d="M10 2L14 6L10 10" />
-    <circle cx="12" cy="12" r="3" fill="currentColor" />
-  </svg>
-);
-
-const GoogleFlowIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-[#C2410C] dark:text-[#FF7A18]">
-    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-  </svg>
-);
-
-const GooglePomelliIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-purple-600 dark:text-purple-400">
-    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-    <polyline points="2 17 12 22 22 17" />
-    <polyline points="2 12 12 17 22 12" />
-  </svg>
-);
-
-const AI_TOOLS = [
-  { id: 1, name: "Gemini", descKey: "ai.gemini.desc", icon: <GeminiIcon /> },
-  { id: 2, name: "ChatGPT", descKey: "ai.chatgpt.desc", icon: <ChatGPTIcon /> },
-  { id: 3, name: "Claude", descKey: "ai.claude.desc", icon: <ClaudeIcon /> },
-  { id: 4, name: "Google Antigravity", descKey: "ai.antigravity.desc", icon: <AntigravityIcon /> },
-  { id: 5, name: "NotebookLM", descKey: "ai.notebooklm.desc", icon: <NotebookLMIcon /> },
-  { id: 8, name: "LoveArt", descKey: "ai.loveart.desc", icon: <LoveArtIcon /> },
-  { id: 9, name: "Google Flow", descKey: "ai.googleflow.desc", icon: <GoogleFlowIcon /> },
-  { id: 10, name: "Google Pomelli", descKey: "ai.pomelli.desc", icon: <GooglePomelliIcon /> },
+const AI_TOOLS: ToolkitItem[] = [
+  {
+    id: "higgsfield",
+    name: "Higgsfield AI",
+    descKey: "ai.higgsfield.desc",
+    iconLight: "/icons/higgsfield-light.svg",
+    iconDark: "/icons/higgsfield-dark.svg",
+  },
+  {
+    id: "gemini",
+    name: "Gemini",
+    descKey: "ai.gemini.desc",
+    iconLight: "/icons/gemini.svg",
+  },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    descKey: "ai.chatgpt.desc",
+    iconLight: "/icons/openai.svg",
+    invertOnDark: true,
+  },
+  {
+    id: "claude",
+    name: "Claude",
+    descKey: "ai.claude.desc",
+    iconLight: "/icons/claude.svg",
+  },
+  {
+    id: "antigravity",
+    name: "Google Antigravity",
+    descKey: "ai.antigravity.desc",
+    iconLight: "/icons/antigravity.svg",
+  },
+  {
+    id: "notebooklm",
+    name: "NotebookLM",
+    descKey: "ai.notebooklm.desc",
+    iconLight: "/icons/notebooklm.svg",
+    invertOnDark: true,
+  },
+  {
+    id: "google-flow",
+    name: "Google Flow",
+    descKey: "ai.googleflow.desc",
+    iconLight: "/icons/google.svg",
+  },
+  {
+    id: "google-pomelli",
+    name: "Google Pomelli",
+    descKey: "ai.pomelli.desc",
+    iconLight: "/icons/google.svg",
+  },
+  {
+    id: "loveart",
+    name: "LoveArt",
+    descKey: "ai.loveart.desc",
+    monogram: "LA",
+  },
 ];
 
 export default function AIToolkit() {
-  const { t } = useLanguage();
+  const { lang } = useLanguage();
   const marqueeTools = [...AI_TOOLS, ...AI_TOOLS];
 
   return (
-    <section id="ai-toolkit" className="relative z-10 min-h-[300px] bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#0B0B0C] py-20 text-[#16150F] dark:text-[#F2F0ED] overflow-hidden border-b border-black/[0.08] dark:border-white/[0.08]">
+    <section
+      id="ai-toolkit"
+      className="relative z-10 min-h-[280px] bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#080808] py-20 text-[#16150F] dark:text-[#F5F5F7] overflow-hidden border-b border-black/[0.08] dark:border-white/[0.10]"
+    >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 md:px-24 mb-10 md:mb-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -91,37 +137,73 @@ export default function AIToolkit() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight md:text-5xl text-[#16150F] dark:text-[#F2F0ED]">{t("ai.heading")}</h3>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF6B00] mb-2">
+            AI Stack &amp; Intelligent Direction
+          </p>
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight md:text-5xl text-[#16150F] dark:text-[#F5F5F7]">
+            AI Toolkit &amp;{" "}
+            <span className="font-serif-italic font-normal text-[#C2410C] dark:text-[#FF6B00]">
+              creative stack
+            </span>
+            .
+          </h3>
         </motion.div>
       </div>
 
       {/* Interactive Endless Marquee Container */}
       <div className="relative w-full overflow-hidden py-2 sm:py-4">
-        {/* Left edge fade gradient */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 md:w-32 bg-gradient-to-r from-[#FAF8F5] dark:from-[#0B0B0C] to-transparent z-20" />
-        
-        {/* Right edge fade gradient */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 md:w-32 bg-gradient-to-l from-[#FAF8F5] dark:from-[#0B0B0C] to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 md:w-28 bg-gradient-to-r from-[#FAF8F5] dark:from-[#080808] to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 md:w-28 bg-gradient-to-l from-[#FAF8F5] dark:from-[#080808] to-transparent z-20" />
 
-        <div className="animate-marquee-toolkit flex select-none touch-pan-y w-max pl-4 sm:pl-6 relative flex-nowrap transform-gpu">
-          {marqueeTools.map((item, i) => {
+        <div className="animate-marquee-toolkit flex items-stretch gap-3 sm:gap-4 select-none touch-pan-y w-max pl-4 sm:pl-8 relative flex-nowrap transform-gpu">
+          {marqueeTools.map((tool, i) => {
             const isDuplicate = i >= AI_TOOLS.length;
+            const desc = TOOL_DESCRIPTIONS[tool.descKey][lang];
+
             return (
               <div
-                key={`${item.id}-${i}`}
+                key={`${tool.id}-${i}`}
                 aria-hidden={isDuplicate ? "true" : undefined}
-                className="group relative flex w-[230px] sm:w-[270px] md:w-[300px] flex-shrink-0 flex-col justify-start overflow-hidden rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#141416] p-4 sm:p-5 md:p-6 mr-4 sm:mr-6 transition-all duration-300 group-hover:-translate-y-1"
+                className="flex items-center gap-4 px-5 py-4 rounded-xl bg-white dark:bg-[#101010] border border-black/[0.08] dark:border-white/[0.10] hover:border-[#C2410C]/35 dark:hover:border-[#FF6B00]/35 transition-colors flex-shrink-0 w-[290px] sm:w-[320px] shadow-xs dark:shadow-none"
               >
-                <div className="relative z-10 pointer-events-none">
-                  <div className="mb-3 sm:mb-4 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#FAF8F5] dark:bg-[#0B0B0C] text-[#16150F] dark:text-[#F2F0ED] shadow-sm transition-transform duration-300 group-hover:scale-105">
-                    {item.icon}
-                  </div>
-                  <h4 className="mb-1 sm:mb-2 text-base sm:text-lg font-bold text-[#16150F] dark:text-[#F2F0ED] transition-colors group-hover:text-[#C2410C] dark:group-hover:text-[#FF7A18] truncate">
-                    {item.name}
-                  </h4>
-                  <p className="text-xs sm:text-sm leading-relaxed text-[#6B6862] dark:text-[#8A8A8F] transition-colors line-clamp-2">
-                    {t(item.descKey as Parameters<typeof t>[0])}
-                  </p>
+                <div className="h-10 w-10 rounded-lg bg-[#FAF8F5] dark:bg-[#1A1A1E] border border-black/[0.08] dark:border-white/[0.10] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                  {tool.iconLight && tool.iconDark ? (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={tool.iconLight}
+                        alt={tool.name}
+                        className="h-5 w-5 object-contain dark:hidden"
+                      />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={tool.iconDark}
+                        alt={tool.name}
+                        className="hidden h-6 w-6 object-contain dark:block rounded"
+                      />
+                    </>
+                  ) : tool.iconLight ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={tool.iconLight}
+                      alt={tool.name}
+                      className={`h-5 w-5 object-contain ${
+                        tool.invertOnDark ? "dark:invert" : ""
+                      }`}
+                    />
+                  ) : (
+                    <span className="text-xs font-bold tracking-tight text-[#16150F] dark:text-[#F5F5F7]">
+                      {tool.monogram ?? tool.name.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-sm sm:text-base font-bold text-[#16150F] dark:text-[#F5F5F7] truncate">
+                    {tool.name}
+                  </span>
+                  <span className="text-xs text-[#52504A] dark:text-[#A1A1AA] line-clamp-1 mt-0.5">
+                    {desc}
+                  </span>
                 </div>
               </div>
             );

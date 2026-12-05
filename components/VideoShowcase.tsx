@@ -12,6 +12,10 @@ export interface VideoCardItem {
   title: string;
   description: string;
   videoUrl: string;
+  aspectRatio?: "9:16" | "16:9";
+  client?: string;
+  turnaround?: string;
+  hasDarkThumb?: boolean;
 }
 
 function VideoGridCard({
@@ -55,7 +59,7 @@ function VideoGridCard({
             alt={item.title}
             fill
             unoptimized
-            loading="lazy"
+            loading={index < 3 ? "eager" : "lazy"}
             referrerPolicy="no-referrer"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onLoad={() => setThumbLoaded(true)}
@@ -74,6 +78,20 @@ function VideoGridCard({
             <span className="text-xs font-semibold text-[#16150F] dark:text-[#F2F0ED]">
               {isPlaceholder ? "Coming soon" : item.title}
             </span>
+          </div>
+        )}
+
+        {!isPlaceholder && !thumbError && thumbLoaded && item.hasDarkThumb && (
+          <div className="pointer-events-none absolute inset-x-4 top-4 rounded-xl border border-[#FF6B00]/30 bg-[#080808]/85 px-4 py-2.5 text-center backdrop-blur-sm">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[#FF6B00]">
+              {item.turnaround ?? "16:9 Commercial Film"}
+            </p>
+            <p className="mt-0.5 text-sm font-bold text-[#F5F5F7]">
+              {item.title}
+            </p>
+            {item.client && (
+              <p className="text-[11px] text-[#A1A1AA]">{item.client}</p>
+            )}
           </div>
         )}
 
@@ -144,7 +162,7 @@ export function VideoShowcase({ items }: { items: VideoCardItem[] }) {
           role="dialog"
           aria-modal="true"
           aria-label={selectedItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-sm"
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/88 p-4 sm:p-8 backdrop-blur-md"
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
@@ -152,18 +170,24 @@ export function VideoShowcase({ items }: { items: VideoCardItem[] }) {
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex flex-col items-center w-full max-w-4xl max-h-[92vh] rounded-xl border border-white/10 bg-[#141416] p-4 sm:p-6 text-white shadow-2xl"
+            className="relative flex flex-col items-center w-full max-w-4xl max-h-[92vh] rounded-2xl border border-white/15 bg-[#0D0D10] p-4 sm:p-6 text-white shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setSelectedItem(null)}
-              className="absolute top-3 right-3 z-10 rounded-full bg-black/70 p-2 text-white transition-colors hover:bg-black"
+              className="absolute top-3 right-3 z-10 rounded-full border border-white/15 bg-black/75 p-2 text-white transition-colors hover:bg-[#FF6B00] hover:text-[#080808]"
               aria-label="Close modal"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative w-full aspect-video max-h-[72vh] overflow-hidden rounded-lg bg-[#0B0B0C] flex items-center justify-center">
+            <div
+              className={`relative overflow-hidden rounded-lg bg-[#080808] flex items-center justify-center ${
+                selectedItem.aspectRatio === "9:16"
+                  ? "w-full max-w-[380px] aspect-[9/16] max-h-[68vh]"
+                  : "w-full aspect-video max-h-[68vh]"
+              }`}
+            >
               {selectedSource?.embedUrl ? (
                 <iframe
                   key={selectedItem.id}

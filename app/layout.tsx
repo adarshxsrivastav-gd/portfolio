@@ -1,18 +1,34 @@
 import type { Metadata } from "next";
-import { Poppins, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, Space_Grotesk, Instrument_Serif, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider, LanguageContentWrapper } from "@/components/LanguageProvider";
 import { HeaderActions } from "@/components/HeaderActions";
+import { CommandMenu } from "@/components/CommandMenu";
 import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-poppins",
+  variable: "--font-inter",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-space-grotesk",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-instrument-serif",
 });
 
 const notoSansDevanagari = Noto_Sans_Devanagari({
@@ -23,14 +39,25 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 });
 
 const siteUrl = "https://adarshsrivastav.in";
-const siteTitle = "Adarsh Srivastav | AI Creative Lead";
+const siteTitle = "Adarsh Srivastav | Multidisciplinary Creative & Marketing Professional";
 const siteDescription =
-  "AI Creative Lead from Lucknow. I make ad films, campaigns and brand content with AI, from script to final cut.";
+  "Multidisciplinary Creative & Marketing Professional (~2 yrs 7 mos experience) combining marketing strategy, creative leadership, brand communication, and AI innovation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
+  keywords: [
+    "Adarsh Srivastav",
+    "Multidisciplinary Creative and Marketing Professional",
+    "Marketing Strategy",
+    "Creative Leadership",
+    "AI Innovation",
+    "Brand Communication",
+    "Creative Production",
+    "Creative Workflow Automation",
+    "Marketing Manager Lucknow",
+  ],
   verification: {
     google: "a2bo5Tfocvn6Y5-rIBFKUpPJ1XAKpsAqHeJ-iZaSS80",
   },
@@ -65,10 +92,22 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Adarsh Srivastav",
-  jobTitle: "AI Creative Lead",
+  jobTitle: "Senior Executive – Graphic Designer",
   description: siteDescription,
   url: siteUrl,
   email: "adarshxsrivastav@gmail.com",
+  knowsAbout: [
+    "Marketing Strategy",
+    "Creative Leadership",
+    "Brand Communication",
+    "AI Innovation",
+    "Creative Production",
+    "Creative Workflow Automation",
+    "AI-Assisted Web Development",
+    "AI Filmmaking",
+    "Graphic Design",
+    "Video Editing",
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lucknow",
@@ -87,20 +126,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${notoSansDevanagari.variable}`} suppressHydrationWarning>
-      <body
-        className="font-sans antialiased transition-colors duration-300 bg-[#FAF8F5] dark:bg-[#0B0B0C] text-[#16150F] dark:text-[#F2F0ED]"
-      >
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${notoSansDevanagari.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans antialiased transition-colors duration-300 bg-[#FAF8F5] dark:bg-[#080808] text-[#16150F] dark:text-[#F5F5F7]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LanguageProvider>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-            <HeaderActions />
-            <LanguageContentWrapper>
-              <MotionConfig reducedMotion="user">{children}</MotionConfig>
-            </LanguageContentWrapper>
+            <MotionConfig reducedMotion="user">
+              <HeaderActions />
+              <CommandMenu />
+              <LanguageContentWrapper>{children}</LanguageContentWrapper>
+            </MotionConfig>
           </ThemeProvider>
         </LanguageProvider>
         {process.env.NODE_ENV === "production" && (

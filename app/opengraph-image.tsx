@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 
-export const alt = "Adarsh Srivastav | AI Creative Lead";
+export const alt = "Adarsh Srivastav | Multidisciplinary Creative & Marketing Professional";
 export const size = {
   width: 1200,
   height: 630,
@@ -20,21 +20,20 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0F0F11",
+          backgroundColor: "#080808",
           backgroundImage:
-            "radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.25) 0%, rgba(15, 15, 17, 0) 50%)",
+            "radial-gradient(circle at 12% 12%, rgba(255, 107, 0, 0.24) 0%, rgba(8, 8, 8, 0) 52%)",
           padding: "64px 80px",
           fontFamily: "sans-serif",
           boxSizing: "border-box",
         }}
       >
-        {/* Top Header / Branding */}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               fontSize: 68,
               fontWeight: 800,
-              color: "#FFFFFF",
+              color: "#F5F5F7",
               letterSpacing: "-0.02em",
               marginBottom: 16,
             }}
@@ -43,38 +42,37 @@ export default async function Image() {
           </div>
           <div
             style={{
-              fontSize: 34,
+              fontSize: 32,
               fontWeight: 600,
-              color: "#06B6D4",
-              marginBottom: 12,
+              color: "#FF6B00",
+              marginBottom: 14,
             }}
           >
-            AI Creative Lead
+            Multidisciplinary Creative &amp; Marketing Professional
           </div>
           <div
             style={{
-              fontSize: 26,
+              fontSize: 24,
               fontWeight: 400,
-              color: "#9CA3AF",
+              color: "#A1A1AA",
             }}
           >
-            Full ad films, campaigns and brand content, made with AI
+            Marketing Strategy · Creative Leadership · AI Innovation
           </div>
         </div>
 
-        {/* Footer / Domain Badge */}
         <div style={{ display: "flex", alignItems: "center" }}>
           <div
             style={{
               fontSize: 22,
               fontWeight: 600,
-              color: "#06B6D4",
+              color: "#FF6B00",
               letterSpacing: "0.08em",
               textTransform: "uppercase",
               padding: "10px 24px",
               borderRadius: "9999px",
-              backgroundColor: "rgba(6, 182, 212, 0.1)",
-              border: "1px solid rgba(6, 182, 212, 0.3)",
+              backgroundColor: "rgba(255, 107, 0, 0.12)",
+              border: "1px solid rgba(255, 107, 0, 0.35)",
             }}
           >
             adarshsrivastav.in

@@ -70,11 +70,20 @@ export default function Expertise() {
   const { t } = useLanguage();
 
   return (
-    <section id="design-expertise" className="relative z-10 bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#0B0B0C] px-6 sm:px-8 py-24 md:py-32 md:px-24">
+    <section id="design-expertise" className="relative z-10 bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#080808] px-6 sm:px-8 py-24 md:py-32 md:px-24 border-b border-black/[0.08] dark:border-white/[0.10]">
       <div className="mx-auto max-w-7xl">
-        <h3 className="mb-16 text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl text-[#16150F] dark:text-[#F2F0ED]">
-          {t("expertise.heading")}
-        </h3>
+        <div className="mb-14 md:mb-16">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF6B00] mb-2">
+            04 · Multidisciplinary Visual Craft
+          </p>
+          <h3 className="text-3xl sm:text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl text-[#16150F] dark:text-[#F5F5F7]">
+            Design{" "}
+            <span className="font-serif-italic font-normal text-[#C2410C] dark:text-[#FF6B00]">
+              expertise
+            </span>
+            .
+          </h3>
+        </div>
         
         {/* CSS Grid: 4 cols at 1440px+ (xl:grid-cols-4), 3 cols laptop (lg:grid-cols-3), 2 cols tablet (md:grid-cols-2), 1 col mobile (grid-cols-1). Gap: 20px */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[20px]">
@@ -94,10 +103,10 @@ export default function Expertise() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: i * 0.05, duration: 0.4, ease: "easeOut" }}
-                  className="flex flex-col h-full w-full overflow-hidden rounded-[12px] border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#141416] transition-all duration-300"
+                  className="flex flex-col h-full w-full overflow-hidden rounded-[12px] border border-black/[0.08] dark:border-white/[0.10] bg-white dark:bg-[#101010] transition-all duration-300"
                 >
                   {/* Image Container: 4:3 Aspect Ratio, TRUE COLOURS */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5] dark:bg-[#0B0B0C]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF8F5] dark:bg-[#080808]">
                     {/* Image element only has blur applied on desktop (@media hover/md). On mobile touch screens, blur is 0 to avoid mobile GPU filter repainting on scroll! */}
                     <div className="relative h-full w-full overflow-hidden">
                       <Image 

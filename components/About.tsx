@@ -7,23 +7,33 @@ export default function About() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="relative z-10 min-h-[250px] bg-[#FAF8F5] text-[#16150F] transition-colors duration-300 dark:bg-[#0B0B0C] dark:text-[#F2F0ED] px-6 sm:px-8 py-24 md:py-32 md:px-24">
-      <div className="mx-auto max-w-7xl flex flex-col items-center">
+    <section
+      id="about"
+      className="relative z-10 min-h-[250px] bg-[#FAF8F5] text-[#16150F] transition-colors duration-300 dark:bg-[#080808] dark:text-[#F5F5F7] px-6 sm:px-8 py-24 md:py-28 md:px-24 border-b border-black/[0.08] dark:border-white/[0.10]"
+    >
+      <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="w-full flex flex-col items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
         >
-          {/* Centered Heading — Flat, crisp, large, no glow/text-shadow */}
-          <h3 className="mb-14 md:mb-16 text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl text-center text-[#16150F] dark:text-[#F2F0ED]">
-            {t("about.heading")}
-          </h3>
+          <div className="lg:col-span-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF6B00] mb-2">
+              Profile
+            </p>
+            <h3 className="text-3xl font-bold tracking-tight md:text-5xl text-[#16150F] dark:text-[#F5F5F7]">
+              About{" "}
+              <span className="font-serif-italic font-normal text-[#C2410C] dark:text-[#FF6B00]">
+                me
+              </span>
+              .
+            </h3>
+          </div>
 
-          {/* Left-Aligned Paragraph Block (max 900px, centered on page) */}
-          <div className="w-full max-w-[900px] text-left mx-auto">
-            <p className="text-[16px] md:text-[17px] lg:text-[19px] leading-[1.7] text-[#6B6862] dark:text-[#8A8A8F] font-normal">
+          <div className="lg:col-span-8">
+            <p className="text-base sm:text-lg md:text-xl leading-[1.75] text-[#52504A] dark:text-[#A1A1AA] font-normal">
               {t("about.body")}
             </p>
           </div>

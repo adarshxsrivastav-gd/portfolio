@@ -8,21 +8,27 @@ export const TRANSLATIONS = {
     "header.ariaChangeLanguage": "Change language",
 
     // ── Hero / Overlay ──────────────────────────────────────────────────────
-    "hero.subtitle": "AI Creative Lead",
+    "hero.subtitle": "Multidisciplinary Creative & Marketing Professional",
     "hero.subtitleRight":
-      "Full ad films, campaigns and brand content, made with AI, from script to final cut.",
+      "Marketing Strategy · Creative Leadership · AI Innovation",
     "hero.cta": "Explore Selected Work",
+
+    // ── Professional Intro ──────────────────────────────────────────────────
+    "intro.eyebrow": "Positioning & Philosophy",
+    "intro.heading": "A creative mind. A strategic vision. A business approach.",
+    "intro.body":
+      "With ~2 years and 7 months of hands-on experience across corporate, FMCG, healthcare, and education brands, I bridge marketing strategy, creative direction, and intelligent production workflows to deliver measurable brand communication.",
 
     // ── About ───────────────────────────────────────────────────────────────
     "about.heading": "About Me",
     "about.body":
-      "I'm Adarsh Srivastav, a creative lead from Lucknow. I write, direct and produce ad films, campaigns and brand content using AI, from the first idea to the final cut. I've built in-house AI content pipelines for an FMCG brand and delivered work for healthcare and consumer brands.",
+      "I am a Multidisciplinary Creative & Marketing Professional working across marketing strategy, brand communication, creative leadership, and AI innovation. Alongside directing integrated campaigns, graphic systems, and video production, I leverage AI-assisted web development (Google Antigravity) and creative workflow automation to scale how creative teams operate. Based in Lucknow and ready to relocate, I focus on stepping into Assistant Manager, Manager, and strategic creative roles across corporate brands, MNCs, and agencies.",
 
     // ── Stats ───────────────────────────────────────────────────────────────
-    "stats.projectsCompleted": "Projects Completed",
-    "stats.yearsOfExperience": "Years of Experience",
-    "stats.happyClients": "Happy Clients",
-    "stats.designCategories": "Design Categories",
+    "stats.projectsCompleted": "Creative Deliverables",
+    "stats.yearsOfExperience": "Years Experience (~2 yrs 7 mos)",
+    "stats.happyClients": "Brands & Collaborations",
+    "stats.designCategories": "AI Films Produced",
 
     // ── Clients & Brands ────────────────────────────────────────────────────
     "brands.heading": "Clients & Brands",
@@ -209,18 +215,20 @@ export const TRANSLATIONS = {
     "hire.package.cta": "Get a quote",
 
     // ── Contact / Footer ──────────────────────────────────────────────────────
-    "contact.cta.heading": "Ready to elevate your brand?",
+    "contact.cta.heading": "Ready to build what’s next?",
     "contact.cta.body":
-      "Open for Freelance and Full-Time opportunities. Let's collaborate to transform your ideas into visually powerful digital experiences.",
-    "contact.cta.primary": "Let's Work Together",
-    "contact.cta.resume": "Download Resume",
-    "contact.email.title": "Email Me",
-    "contact.phone.title": "Connect with Me",
-    "contact.location.title": "Location",
-    "contact.location.value": "Lucknow, Uttar Pradesh, India",
+      "Multidisciplinary Creative & Marketing Professional based in Lucknow and open to relocation for Assistant Manager, Manager, and strategic creative & marketing leadership roles across MNCs, corporate brands, and agencies.",
+    "contact.cta.primary": "Email Me",
+    "contact.cta.linkedin": "LinkedIn",
+    "contact.cta.opportunity": "Let’s Connect",
+    "contact.cta.resume": "Download Résumé",
+    "contact.email.title": "Email",
+    "contact.phone.title": "Direct Contact",
+    "contact.location.title": "Location & Relocation",
+    "contact.location.value": "Lucknow, UP · Open to Relocation",
     "contact.footer.tagline":
-      "AI Creative Lead | Full ad films, campaigns and brand content",
-    "contact.footer.availability": "Open for Freelance & Full-Time opportunities",
+      "Multidisciplinary Creative & Marketing Professional · Marketing Strategy · Creative Leadership · AI Innovation",
+    "contact.footer.availability": "Open to Assistant Manager / Manager Roles · Relocation Ready",
     "contact.footer.quickLinks": "Quick Links",
     "contact.footer.connectWithMe": "Connect With Me",
     "contact.footer.copyright": "© 2026 Adarsh Srivastav. All Rights Reserved.",
@@ -271,21 +279,27 @@ export const TRANSLATIONS = {
     "header.ariaChangeLanguage": "भाषा बदलें",
 
     // ── Hero / Overlay ──────────────────────────────────────────────────────
-    "hero.subtitle": "AI क्रिएटिव लीड",
+    "hero.subtitle": "मल्टीडिसिप्लिनरी क्रिएटिव & मार्केटिंग प्रोफेशनल",
     "hero.subtitleRight":
-      "स्क्रिप्ट से फ़ाइनल कट तक, AI के साथ बनी पूरी ऐड फ़िल्म्स, कैंपेन और ब्रांड कंटेंट।",
+      "मार्केटिंग स्ट्रैटेजी · क्रिएटिव लीडरशिप · AI इनोवेशन",
     "hero.cta": "चुना हुआ काम देखें",
+
+    // ── Professional Intro ──────────────────────────────────────────────────
+    "intro.eyebrow": "स्ट्रैटेजिक क्रिएटिव पोज़िशनिंग",
+    "intro.heading": "Creativity with Business Intent.",
+    "intro.body":
+      "मैं मार्केटिंग स्ट्रैटेजी, क्रिएटिव थिंकिंग और आधुनिक टेक्नोलॉजी को जोड़कर दमदार ब्रांड एक्सपीरियंस बनाता हूँ, इंटीग्रेटेड कैंपेन चलाता हूँ और बिज़नेस लक्ष्यों को प्रभावशाली विज़ुअल कम्युनिकेशन में बदलता हूँ।",
 
     // ── About ───────────────────────────────────────────────────────────────
     "about.heading": "मेरे बारे में",
     "about.body":
-      "मैं आदर्श श्रीवास्तव हूँ — लखनऊ से एक क्रिएटिव लीड। मैं पहले आइडिया से लेकर फ़ाइनल कट तक AI की मदद से ऐड फ़िल्म्स, कैंपेन और ब्रांड कंटेंट लिखता, डायरेक्ट और प्रोड्यूस करता हूँ। मैंने एक FMCG ब्रांड के लिए इन-हाउस AI कंटेंट पाइपलाइन तैयार की है और हेल्थकेयर व कंज्यूमर ब्रांड्स के लिए काम किया है।",
+      "मैं एक मल्टीडिसिप्लिनरी क्रिएटिव प्रोफेशनल हूँ जो मार्केटिंग स्ट्रैटेजी, ब्रांड कम्युनिकेशन, डिज़ाइन और आर्टिफ़िशियल इंटेलिजेंस के संगम पर काम करता है। मेरी विशेषज्ञता इंटीग्रेटेड कैंपेन, विज़ुअल स्टोरीटेलिंग, क्रिएटिव टीम कोऑर्डिनेशन और एंड-टू-एंड प्रोडक्शन में है। मैं क्रिएटिविटी को एक बिज़नेस टूल के रूप में देखता हूँ — मज़बूत ब्रांड बनाना, क्रिएटिव प्रोसेस को बेहतर करना और विचारों को प्रभावशाली अनुभवों में बदलना मेरा मुख्य लक्ष्य है।",
 
     // ── Stats ───────────────────────────────────────────────────────────────
-    "stats.projectsCompleted": "प्रोजेक्ट्स पूरे किए",
-    "stats.yearsOfExperience": "साल का अनुभव",
-    "stats.happyClients": "संतुष्ट क्लाइंट्स",
-    "stats.designCategories": "डिज़ाइन कैटेगरीज़",
+    "stats.projectsCompleted": "क्रिएटिव डिलीवरेबल्स",
+    "stats.yearsOfExperience": "अनुभव (~2 साल 7 महीने)",
+    "stats.happyClients": "ब्रांड्स & कोलैबोरेशन्स",
+    "stats.designCategories": "AI ऐड फ़िल्म्स निर्मित",
 
     // ── Clients & Brands ────────────────────────────────────────────────────
     "brands.heading": "क्लाइंट्स और ब्रांड्स",
@@ -472,18 +486,20 @@ export const TRANSLATIONS = {
     "hire.package.cta": "कोटेशन लें",
 
     // ── Contact / Footer ──────────────────────────────────────────────────────
-    "contact.cta.heading": "अपने ब्रांड को एक नई पहचान दें?",
+    "contact.cta.heading": "Ready to build what’s next?",
     "contact.cta.body":
-      "फ्रीलांस और फुल-टाइम दोनों प्रोजेक्ट्स के लिए उपलब्ध हूँ। आइए मिलकर काम करते हैं और आपके आइडियाज़ को एक दमदार विज़ुअल एक्सपीरियंस में बदलते हैं।",
-    "contact.cta.primary": "प्रोजेक्ट पर चर्चा करें",
+      "लखनऊ में आधारित मल्टीडिसिप्लिनरी क्रिएटिव & मार्केटिंग प्रोफेशनल — MNCs, कॉर्पोरेट ब्रांड्स और एजेंसियों में Assistant Manager, Manager तथा स्ट्रैटेजिक क्रिएटिव & मार्केटिंग लीडरशिप भूमिकाओं के लिए रीलोकेशन हेतु तैयार।",
+    "contact.cta.primary": "ईमेल भेजें",
+    "contact.cta.linkedin": "LinkedIn",
+    "contact.cta.opportunity": "जुड़ें / बात करें",
     "contact.cta.resume": "रिज़्यूमे डाउनलोड करें",
-    "contact.email.title": "ईमेल करें",
-    "contact.phone.title": "व्हाट्सएप / कॉल",
-    "contact.location.title": "लोकेशन",
-    "contact.location.value": "लखनऊ, उत्तर प्रदेश, भारत",
+    "contact.email.title": "ईमेल",
+    "contact.phone.title": "अवसर पर चर्चा करें",
+    "contact.location.title": "लोकेशन & रीलोकेशन",
+    "contact.location.value": "लखनऊ, उत्तर प्रदेश · रीलोकेशन के लिए तैयार",
     "contact.footer.tagline":
-      "AI क्रिएटिव लीड | स्क्रिप्ट से फ़ाइनल कट तक ऐड फ़िल्म्स और ब्रांड कंटेंट",
-    "contact.footer.availability": "फ्रीलांस & फुल-टाइम प्रोजेक्ट्स के लिए उपलब्ध",
+      "मल्टीडिसिप्लिनरी क्रिएटिव प्रोफेशनल · मार्केटिंग स्ट्रैटेजी & क्रिएटिव प्रोडक्शन",
+    "contact.footer.availability": "Assistant Manager / Manager भूमिकाओं के लिए उपलब्ध · रीलोकेशन रेडी",
     "contact.footer.quickLinks": "क्विक लिंक्स",
     "contact.footer.connectWithMe": "सोशल मीडिया",
     "contact.footer.copyright": "© 2026 Adarsh Srivastav. सर्वाधिकार सुरक्षित।",
