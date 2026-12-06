@@ -46,7 +46,7 @@ export default function Overlay({ heroRef }: OverlayProps) {
   });
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-10 flex h-screen w-full flex-col justify-center overflow-hidden px-6 sm:px-12 md:px-24">
+    <div className="pointer-events-none fixed inset-0 z-10 flex h-[100dvh] w-full flex-col justify-center overflow-hidden px-6 pt-[env(safe-area-inset-top)] sm:px-12 md:px-24">
       {/* Subtle top-left radial accent glow behind Hero */}
       <div className="pointer-events-none absolute top-[-10%] left-[-10%] h-[600px] w-[600px] rounded-full blur-[140px] transition-opacity duration-500 bg-[#FF6B00]/[0.08] dark:bg-[#FF6B00]/[0.12]" />
 

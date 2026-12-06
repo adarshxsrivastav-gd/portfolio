@@ -29,7 +29,7 @@ export default function VideoAndMotionsPage() {
   const { t } = useLanguage();
 
   return (
-    <main className="min-h-screen bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#080808] px-6 sm:px-8 pt-24 pb-16 md:py-24 text-[#16150F] dark:text-[#F5F5F7]">
+    <main className="min-h-screen bg-[#FAF8F5] transition-colors duration-300 dark:bg-[#080808] px-6 sm:px-8 pt-[calc(6rem+env(safe-area-inset-top))] pb-16 md:pt-28 md:pb-24 text-[#16150F] dark:text-[#F5F5F7]">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 md:mb-12">
           <Link

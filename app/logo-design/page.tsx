@@ -34,7 +34,7 @@ export default function LogoDesignPage() {
 
   return (
     <main className="min-h-screen bg-transparent">
-      <div className="mx-auto max-w-7xl px-8 py-24 md:px-24">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 pt-[calc(6rem+env(safe-area-inset-top))] pb-16 md:pt-28 md:pb-24 md:px-24">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}

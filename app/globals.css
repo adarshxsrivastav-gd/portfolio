@@ -51,10 +51,19 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--bg-primary);
     color: var(--text-primary);
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: calc(5.5rem + env(safe-area-inset-top, 0px));
   }
 
   h1, h2, h3, h4 {

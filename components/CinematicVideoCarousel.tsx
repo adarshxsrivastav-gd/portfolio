@@ -40,11 +40,17 @@ export function CinematicVideoCarousel({
   const viewportRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const floatPosRef = useRef<number>(0);
+  const isAutoPlayingRef = useRef<boolean>(false);
+  const touchResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stepResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [modalItemIndex, setModalItemIndex] = useState<number | null>(null);
   const [userPaused, setUserPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isTouchPaused, setIsTouchPaused] = useState(false);
+  const [isStepping, setIsStepping] = useState(false);
   const [isInViewport, setIsInViewport] = useState(true);
   const [isTabVisible, setIsTabVisible] = useState(true);
   const [failedThumbIds, setFailedThumbIds] = useState<Record<string, boolean>>({});
@@ -55,6 +61,14 @@ export function CinematicVideoCarousel({
     getReducedMotionSnapshot,
     () => false
   );
+
+  // Clean up interaction timers
+  useEffect(() => {
+    return () => {
+      if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
+      if (stepResumeTimerRef.current) clearTimeout(stepResumeTimerRef.current);
+    };
+  }, []);
 
   // Track tab visibility
   useEffect(() => {
@@ -73,7 +87,7 @@ export function CinematicVideoCarousel({
       (entries) => {
         setIsInViewport(entries[0]?.isIntersecting ?? true);
       },
-      { threshold: 0.08 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -82,22 +96,29 @@ export function CinematicVideoCarousel({
   const isAutoPlaying =
     !userPaused &&
     !isHovered &&
+    !isTouchPaused &&
+    !isStepping &&
     selectedId === null &&
     modalItemIndex === null &&
     isInViewport &&
     isTabVisible &&
     !prefersReducedMotion;
 
-  // Continuous slow right-to-left (←) native scroll loop (increasing scrollLeft moves track RTL)
+  useEffect(() => {
+    isAutoPlayingRef.current = isAutoPlaying;
+  }, [isAutoPlaying]);
+
+  // Continuous slow RIGHT-TO-LEFT (←) scroll loop (increasing scrollLeft moves items RTL).
+  // Uses direct float accumulator without CSS scroll-smooth on the element so iOS Safari,
+  // Android Chrome, Brave, and desktop all scroll smoothly and seamlessly loop forever.
   useEffect(() => {
     const vp = viewportRef.current;
     if (!vp || !isAutoPlaying) return;
 
+    floatPosRef.current = vp.scrollLeft;
     let rafId = 0;
     let lastTime = performance.now();
-    // Smooth editorial cinema speed (~36px/sec)
     const speedPxPerSec = 36;
-    let carry = 0;
 
     const tick = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.1);
@@ -105,14 +126,13 @@ export function CinematicVideoCarousel({
 
       const halfWidth = vp.scrollWidth / 2;
       if (halfWidth > 0) {
-        carry += speedPxPerSec * dt;
-        const step = Math.floor(carry);
-        if (step >= 1) {
-          carry -= step;
-          vp.scrollLeft += step;
-          if (vp.scrollLeft >= halfWidth) {
-            vp.scrollLeft -= halfWidth;
-          }
+        floatPosRef.current += speedPxPerSec * dt;
+        if (floatPosRef.current >= halfWidth) {
+          floatPosRef.current -= halfWidth;
+        }
+        const nextPx = Math.floor(floatPosRef.current);
+        if (Math.abs(vp.scrollLeft - nextPx) >= 1) {
+          vp.scrollLeft = nextPx;
         }
       }
 
@@ -123,11 +143,57 @@ export function CinematicVideoCarousel({
     return () => cancelAnimationFrame(rafId);
   }, [isAutoPlaying]);
 
+  // Sync floatPosRef only when user/manual interaction controls scrolling (eliminates onScroll async race)
+  const handleViewportScroll = useCallback(() => {
+    if (isAutoPlayingRef.current) return;
+    const vp = viewportRef.current;
+    if (!vp) return;
+
+    const halfWidth = vp.scrollWidth / 2;
+    if (halfWidth > 0 && vp.scrollLeft >= halfWidth) {
+      vp.scrollLeft -= halfWidth;
+    }
+    floatPosRef.current = vp.scrollLeft;
+  }, []);
+
+  // Touchscreens pause only during active touch/swipe, then resume automatically
+  const handleTouchStart = useCallback(() => {
+    if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
+    setIsTouchPaused(true);
+  }, []);
+
+  const handleTouchEnd = useCallback(() => {
+    if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
+    touchResumeTimerRef.current = setTimeout(() => {
+      setIsTouchPaused(false);
+    }, 1600);
+  }, []);
+
+  // Mouse hover only pauses on devices that genuinely support fine-pointer hover (never sticky on touch)
+  const handlePointerEnter = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      e.pointerType === "mouse" &&
+      typeof window !== "undefined" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      setIsHovered(true);
+    }
+  }, []);
+
+  const handlePointerLeave = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") {
+      setIsHovered(false);
+    }
+  }, []);
+
   const stepCarousel = useCallback((direction: "prev" | "next") => {
     const vp = viewportRef.current;
     if (!vp) return;
     const halfWidth = vp.scrollWidth / 2;
     const step = Math.min(340, vp.clientWidth * 0.72);
+
+    if (stepResumeTimerRef.current) clearTimeout(stepResumeTimerRef.current);
+    setIsStepping(true);
 
     if (direction === "prev") {
       if (vp.scrollLeft <= 20 && halfWidth > 0) {
@@ -140,13 +206,23 @@ export function CinematicVideoCarousel({
       }
       vp.scrollBy({ left: step, behavior: "smooth" });
     }
+
+    stepResumeTimerRef.current = setTimeout(() => {
+      if (viewportRef.current) {
+        floatPosRef.current = viewportRef.current.scrollLeft;
+      }
+      setIsStepping(false);
+    }, 520);
   }, []);
 
-  const openModalByIndex = useCallback((idx: number, triggerEl?: HTMLElement | null) => {
-    triggerRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
-    setSelectedId(items[idx]?.id ?? null);
-    setModalItemIndex(idx);
-  }, [items]);
+  const openModalByIndex = useCallback(
+    (idx: number, triggerEl?: HTMLElement | null) => {
+      triggerRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
+      setSelectedId(items[idx]?.id ?? null);
+      setModalItemIndex(idx);
+    },
+    [items]
+  );
 
   const closeModal = useCallback(() => {
     setModalItemIndex(null);
@@ -197,11 +273,11 @@ export function CinematicVideoCarousel({
       aria-roledescription="carousel"
       aria-label={sectionLabel}
       className="relative"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       {/* Top Cinema Control Bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs font-medium text-[#52504A] dark:text-[#A1A1AA]">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
@@ -224,7 +300,7 @@ export function CinematicVideoCarousel({
             <button
               type="button"
               onClick={() => setSelectedId(null)}
-              className="rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] px-3 py-1.5 text-xs font-semibold text-[#52504A] dark:text-[#A1A1AA] hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
+              className="min-h-[40px] rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] px-3 py-1.5 text-xs font-semibold text-[#52504A] dark:text-[#A1A1AA] hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
             >
               Clear selection
             </button>
@@ -234,7 +310,7 @@ export function CinematicVideoCarousel({
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-label={userPaused ? "Resume carousel" : "Pause carousel"}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] px-3.5 text-xs font-semibold text-[#16150F] dark:text-[#F5F5F7] hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+              className="inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] px-3.5 text-xs font-semibold text-[#16150F] dark:text-[#F5F5F7] hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
             >
               {userPaused ? (
                 <>
@@ -254,7 +330,7 @@ export function CinematicVideoCarousel({
             type="button"
             onClick={() => stepCarousel("prev")}
             aria-label="Previous film"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] text-[#16150F] dark:text-[#F5F5F7] hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+            className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] text-[#16150F] dark:text-[#F5F5F7] hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -262,14 +338,14 @@ export function CinematicVideoCarousel({
             type="button"
             onClick={() => stepCarousel("next")}
             aria-label="Next film"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] text-[#16150F] dark:text-[#F5F5F7] hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
+            className="inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black/[0.10] dark:border-white/[0.12] bg-white dark:bg-[#101010] text-[#16150F] dark:text-[#F5F5F7] hover:border-[#C2410C]/40 dark:hover:border-[#FF6B00]/40 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Horizontal Carousel Viewport */}
+      {/* Horizontal Carousel Viewport (NO CSS scroll-smooth so rAF runs seamlessly on mobile & desktop) */}
       <div className="relative">
         {/* Soft editorial edge masks on desktop */}
         <div
@@ -283,8 +359,12 @@ export function CinematicVideoCarousel({
 
         <div
           ref={viewportRef}
-          className="flex gap-5 overflow-x-auto py-4 px-1 no-scrollbar scroll-smooth"
-          style={{ scrollbarWidth: "none" }}
+          onScroll={handleViewportScroll}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          className="flex gap-5 overflow-x-auto py-7 px-3 sm:px-5 no-scrollbar touch-pan-x touch-pan-y"
+          style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
         >
           {loopItems.map((item, loopIdx) => {
             const canonicalIdx = loopIdx % items.length;
@@ -310,14 +390,14 @@ export function CinematicVideoCarousel({
                     setSelectedId(item.id);
                   }
                 }}
-                className={`group relative flex-shrink-0 w-[250px] sm:w-[270px] md:w-[290px] rounded-2xl border bg-white dark:bg-[#101010] overflow-hidden cursor-pointer transition-all duration-300 ${
+                className={`group relative flex-shrink-0 w-[238px] sm:w-[270px] md:w-[290px] rounded-2xl border bg-white dark:bg-[#101010] overflow-hidden cursor-pointer transition-all duration-300 ${
                   isSelected
                     ? "scale-[1.05] z-20 border-[#C2410C] dark:border-[#FF6B00] ring-2 ring-[#C2410C]/45 dark:ring-[#FF6B00]/50 shadow-xl"
                     : "border-black/[0.08] dark:border-white/[0.10] hover:scale-[1.03] hover:border-[#C2410C]/50 dark:hover:border-[#FF6B00]/50 hover:shadow-lg"
                 }`}
               >
                 {/* Film Poster Frame (uniform cinema window that respects ratio safely via backdrop) */}
-                <div className="relative h-[320px] sm:h-[340px] w-full overflow-hidden bg-[#121214]">
+                <div className="relative h-[300px] sm:h-[340px] w-full overflow-hidden bg-[#121214]">
                   {(!parsed.thumbnailUrl || thumbFailed || !thumbLoaded) && (
                     <div className="absolute inset-0 flex h-full w-full flex-col items-center justify-center gap-2 bg-[#16161A] px-5 text-center">
                       <Film className="h-7 w-7 text-[#FF6B00]" />
@@ -425,7 +505,7 @@ export function CinematicVideoCarousel({
                         e.stopPropagation();
                         openModalByIndex(canonicalIdx, e.currentTarget);
                       }}
-                      className="flex-shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#C2410C] dark:bg-[#FF6B00] text-white dark:text-[#080808] shadow-lg transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="flex-shrink-0 inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#C2410C] dark:bg-[#FF6B00] text-white dark:text-[#080808] shadow-lg transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <Play className="h-4 w-4 fill-current ml-0.5" />
                     </button>
@@ -473,7 +553,7 @@ export function CinematicVideoCarousel({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative flex flex-col w-full max-w-4xl max-h-[92vh] rounded-2xl border border-black/[0.12] dark:border-white/15 bg-white dark:bg-[#0D0D10] text-[#16150F] dark:text-white p-4 sm:p-6 shadow-2xl overflow-hidden transition-colors duration-300"
+              className="relative flex flex-col w-full max-w-4xl max-h-[92dvh] rounded-2xl border border-black/[0.12] dark:border-white/15 bg-white dark:bg-[#0D0D10] text-[#16150F] dark:text-white p-4 sm:p-6 shadow-2xl overflow-hidden transition-colors duration-300"
             >
               {/* Modal Top Bar */}
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-black/[0.08] dark:border-white/10">
@@ -507,8 +587,8 @@ export function CinematicVideoCarousel({
                   <div
                     className={`relative overflow-hidden rounded-xl bg-black border border-white/15 shadow-2xl ${
                       activeModalItem.aspectRatio === "16:9"
-                        ? "w-full aspect-video max-h-[64vh]"
-                        : "h-[64vh] max-h-[640px] max-w-full aspect-[9/16]"
+                        ? "w-full aspect-video max-h-[62dvh]"
+                        : "h-[60dvh] max-h-[620px] max-w-full aspect-[9/16]"
                     }`}
                   >
                     <div
@@ -551,7 +631,7 @@ export function CinematicVideoCarousel({
                         prev === null ? 0 : (prev - 1 + items.length) % items.length
                       )
                     }
-                    className="inline-flex h-9 items-center gap-1 rounded-full border border-black/[0.12] dark:border-white/15 bg-black/[0.03] dark:bg-white/5 px-3 text-xs font-semibold text-[#16150F] dark:text-white hover:border-[#C2410C]/60 dark:hover:border-[#FF6B00]/60 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
+                    className="inline-flex h-10 sm:h-9 items-center gap-1 rounded-full border border-black/[0.12] dark:border-white/15 bg-black/[0.03] dark:bg-white/5 px-3 text-xs font-semibold text-[#16150F] dark:text-white hover:border-[#C2410C]/60 dark:hover:border-[#FF6B00]/60 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
@@ -566,7 +646,7 @@ export function CinematicVideoCarousel({
                         prev === null ? 0 : (prev + 1) % items.length
                       )
                     }
-                    className="inline-flex h-9 items-center gap-1 rounded-full border border-black/[0.12] dark:border-white/15 bg-black/[0.03] dark:bg-white/5 px-3 text-xs font-semibold text-[#16150F] dark:text-white hover:border-[#C2410C]/60 dark:hover:border-[#FF6B00]/60 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
+                    className="inline-flex h-10 sm:h-9 items-center gap-1 rounded-full border border-black/[0.12] dark:border-white/15 bg-black/[0.03] dark:bg-white/5 px-3 text-xs font-semibold text-[#16150F] dark:text-white hover:border-[#C2410C]/60 dark:hover:border-[#FF6B00]/60 hover:text-[#C2410C] dark:hover:text-[#FF6B00] transition-colors"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -580,4 +660,3 @@ export function CinematicVideoCarousel({
     </div>
   );
 }
-

@@ -84,11 +84,11 @@ export function HeaderActions() {
       : activeSection;
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center px-3 sm:px-6 pt-3 sm:pt-5">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-[max(1.25rem,env(safe-area-inset-top))]">
       <nav
         aria-label="Primary navigation"
-        className={`pointer-events-auto liquid-glass flex w-full max-w-5xl items-center justify-between gap-2 rounded-full transition-all duration-300 ${
-          isScrolled ? "px-3 py-1.5 sm:px-4 sm:py-1.5" : "px-3.5 py-2 sm:px-5 sm:py-2"
+        className={`pointer-events-auto liquid-glass flex w-full max-w-5xl items-center justify-between gap-1.5 sm:gap-2 rounded-full transition-all duration-300 ${
+          isScrolled ? "px-2.5 py-1.5 sm:px-4 sm:py-1.5" : "px-3 py-1.5 sm:px-5 sm:py-2"
         }`}
       >
         {/* Left: Compact Brand / Mobile Menu Trigger */}
@@ -166,7 +166,7 @@ export function HeaderActions() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="pointer-events-auto liquid-glass fixed inset-x-3 top-20 z-[99] rounded-2xl p-3 md:hidden"
+            className="pointer-events-auto liquid-glass fixed inset-x-3 top-[calc(4.75rem+env(safe-area-inset-top))] max-h-[calc(100dvh-5.75rem)] overflow-y-auto z-[99] rounded-2xl p-3 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
