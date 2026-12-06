@@ -84,11 +84,11 @@ export function HeaderActions() {
       : activeSection;
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-[max(1.25rem,env(safe-area-inset-top))]">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex justify-center pl-[max(0.625rem,env(safe-area-inset-left))] pr-[max(0.625rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-6 sm:pt-[max(1.25rem,env(safe-area-inset-top))]">
       <nav
         aria-label="Primary navigation"
         className={`pointer-events-auto liquid-glass flex w-full max-w-5xl items-center justify-between gap-1.5 sm:gap-2 rounded-full transition-all duration-300 ${
-          isScrolled ? "px-2.5 py-1.5 sm:px-4 sm:py-1.5" : "px-3 py-1.5 sm:px-5 sm:py-2"
+          isScrolled ? "px-2.5 py-1 sm:px-4 sm:py-1.5" : "px-2.5 py-1 sm:px-5 sm:py-2"
         }`}
       >
         {/* Left: Compact Brand / Mobile Menu Trigger */}

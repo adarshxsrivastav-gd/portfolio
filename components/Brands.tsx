@@ -20,7 +20,7 @@ export default function Brands() {
   return (
     <section
       id="brands"
-      className="relative z-10 min-h-[220px] bg-[#FAF8F5] dark:bg-[#080808] py-20 text-[#16150F] dark:text-[#F5F5F7] overflow-hidden border-b border-black/[0.08] dark:border-white/[0.10] transition-colors duration-300"
+      className="relative z-10 min-h-[220px] bg-[#FAF8F5] dark:bg-[#080808] py-16 md:py-20 text-[#16150F] dark:text-[#F5F5F7] overflow-hidden border-y border-black/[0.08] dark:border-white/[0.10] transition-colors duration-300"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 md:px-24 mb-10 md:mb-12">
         <motion.div

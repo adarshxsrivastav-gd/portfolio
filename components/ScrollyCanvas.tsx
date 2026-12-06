@@ -41,6 +41,9 @@ export default function ScrollyCanvas({ frameCount = 90 }: { frameCount?: number
       canvas.height = backingHeight;
     }
 
+    canvas.style.width = `${cssWidth}px`;
+    canvas.style.height = `${cssHeight}px`;
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const imgW = img.naturalWidth || img.width;
@@ -55,7 +58,7 @@ export default function ScrollyCanvas({ frameCount = 90 }: { frameCount?: number
 
     if (canvasRatio > imgRatio) {
       drawHeight = cssWidth / imgRatio;
-      offsetY = (cssHeight - drawHeight) / 2;
+      offsetY = (cssHeight - drawHeight) * 0.38;
     } else {
       drawWidth = cssHeight * imgRatio;
       offsetX = (cssWidth - drawWidth) / 2;

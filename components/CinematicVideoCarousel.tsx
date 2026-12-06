@@ -87,7 +87,7 @@ export function CinematicVideoCarousel({
       (entries) => {
         setIsInViewport(entries[0]?.isIntersecting ?? true);
       },
-      { threshold: 0.05 }
+      { threshold: 0.01 }
     );
     observer.observe(el);
     return () => observer.disconnect();

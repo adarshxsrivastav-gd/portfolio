@@ -1,6 +1,5 @@
 import HeroSection from "@/components/HeroSection";
 import IntroSection from "@/components/IntroSection";
-import Stats from "@/components/Stats";
 import Brands from "@/components/Brands";
 import SelectedWork from "@/components/SelectedWork";
 import Expertise from "@/components/Expertise";
@@ -17,11 +16,10 @@ export default function Home() {
       {/* 1. Original locked cinematic hero */}
       <HeroSection />
 
-      {/* 2. Concise editorial introduction */}
+      {/* 2. Concise editorial introduction transitioning into trusted brands */}
       <IntroSection />
 
-      {/* 3. Verified impact strip & trusted brands */}
-      <Stats />
+      {/* 3. Trusted brands and collaborations */}
       <Brands />
 
       {/* 4. Selected work sequence: 01 Molly, 02 AI Films & Ads (RTL Carousel), 03 Edited Films & Motion (RTL Carousel), 04 Design Expertise */}
